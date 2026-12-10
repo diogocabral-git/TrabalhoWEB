@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <!-- Codificação de caracteres (para aceitar acentos como "á" e "ç") -->
+  <meta charset="UTF-8">
+
+  <!-- Faz a página adaptar-se à largura do ecrã em telemóveis e tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Título que aparece no separador do browser e nos resultados de pesquisa -->
+  <title>Volkswagen Golf 1.6 TDI Confortline | GaragemFácil</title>
+
+  <!-- Descrição curta da página para os motores de pesquisa -->
+  <meta name="description" content="Detalhe do veículo: fotografias, preço, ficha técnica e equipamento. Veja as fotos, a ficha técnica e contacte o stand GaragemFácil.">
+
+  <!-- Ícone do site: favicon no separador do browser e ícone no ecrã inicial do iPhone -->
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Estilos comuns a todo o site (header, footer, botões, cores) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Estilos próprios desta página de detalhe -->
+  <link rel="stylesheet" href="css/veiculo.css">
+  <!-- JavaScript comum: menu hambúrguer e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
+  <script src="js/main.js" defer></script>
+  <!-- Dados de todos os carros do stand (lista VEICULOS). Tem de vir antes do js/veiculo.js, que a usa -->
+  <script src="js/dados-veiculos.js" defer></script>
+  <!-- JavaScript desta página: preenche os dados do carro escolhido e trata da galeria de fotos. O "defer" só o executa depois de o HTML estar todo carregado -->
+  <script src="js/veiculo.js" defer></script>
+  <!-- JavaScript do formulário: mensagens de erro em texto e mensagem de sucesso. O "defer" só o executa depois de o HTML estar todo carregado -->
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <!-- Link "Saltar para o conteúdo": é o primeiro elemento a receber o foco com a tecla Tab
+       e permite saltar o menu e ir direto ao conteúdo principal (acessibilidade) -->
+  <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
+
+  <!-- ===== HEADER =====
+       Cabeçalho comum a todas as páginas.
+       Tem o logótipo em texto, o botão do menu hambúrguer (só aparece
+       no telemóvel) e o menu principal com "Veículos" marcado como página atual (aria-current). -->
+  <header class="site-header">
+    <div class="container">
+      <!-- Logótipo em texto: leva de volta à página inicial -->
+      <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
+
+      <!-- Botão hambúrguer: as 3 <span> são as 3 riscas; o js/main.js abre e fecha o menu -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu principal do site -->
+      <nav id="menu" class="site-nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="veiculos.html" aria-current="page">Veículos</a></li>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="contactos.html">Contactos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== CONTEÚDO PRINCIPAL =====
+       Tudo o que é específico desta página de detalhe do veículo. -->
+  <main id="conteudo" class="container detalhe">
+
+    <!-- Caminho de navegação (breadcrumb): mostra onde o utilizador está
+         e permite voltar à página inicial ou à listagem.
+         O último item (id="caminho-veiculo") recebe o nome do carro pelo js/veiculo.js -->
+    <nav class="breadcrumb" aria-label="Caminho">
+      <ol>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="veiculos.html">Veículos</a></li>
+        <li aria-current="page" id="caminho-veiculo">Volkswagen Golf</li>
+      </ol>
+    </nav>
+
+    <!-- Aviso mostrado pelo js/veiculo.js quando o endereço tem um id que não existe -->
+    <p class="aviso-veiculo" id="aviso-veiculo" hidden>Não encontrámos esse veículo. Veja abaixo outro carro do stand ou <a href="veiculos.html">volte à listagem</a>.</p>
+
+    <!-- Grelha da página: no telemóvel as 4 secções ficam empilhadas;
+         no desktop ficam em 2 colunas (ver css/veiculo.css).
+         O HTML abaixo já mostra o Volkswagen Golf (para a página funcionar sem JavaScript);
+         o js/veiculo.js troca estes dados pelos do carro indicado no endereço (?id=...) -->
+    <div class="detalhe-grid">
+
+      <!-- GALERIA DE FOTOS
+           Foto principal grande e 4 miniaturas por baixo. Ao clicar numa
+           miniatura, o js/veiculo.js troca a foto principal por essa vista. -->
+      <section class="galeria" aria-label="Fotografias do veículo">
+        <!-- Foto principal: WebP 900×600 (3:2). É a primeira imagem visível,
+             por isso não leva loading="lazy" e sim fetchpriority="high" -->
+        <img class="galeria-principal" id="foto-principal" src="img/veiculos/volkswagen-golf-1-6-tdi-frente.webp" alt="Volkswagen Golf visto de frente" width="900" height="600" fetchpriority="high">
+
+        <!-- Miniaturas: cada botão guarda em data-vista o nome da vista (frente, lateral...),
+             em data-foto o caminho da foto grande e em data-alt a descrição dessa foto.
+             A imagem da miniatura tem alt="" porque o nome da vista já está no aria-label do botão -->
+        <ul class="galeria-miniaturas">
+          <li>
+            <button type="button" class="miniatura ativa" data-vista="frente" data-foto="img/veiculos/volkswagen-golf-1-6-tdi-frente.webp" data-alt="Volkswagen Golf visto de frente" aria-label="Ver foto: Frente" aria-pressed="true">
+              <img src="img/veiculos/volkswagen-golf-1-6-tdi-frente.webp" alt="" width="150" height="100" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="miniatura" data-vista="lateral" data-foto="img/veiculos/volkswagen-golf-1-6-tdi-lateral.webp" data-alt="Volkswagen Golf visto de lado" aria-label="Ver foto: Lateral" aria-pressed="false">
+              <img src="img/veiculos/volkswagen-golf-1-6-tdi-lateral.webp" alt="" width="150" height="100" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="miniatura" data-vista="traseira" data-foto="img/veiculos/volkswagen-golf-1-6-tdi-traseira.webp" data-alt="Volkswagen Golf visto de trás" aria-label="Ver foto: Traseira" aria-pressed="false">
+              <img src="img/veiculos/volkswagen-golf-1-6-tdi-traseira.webp" alt="" width="150" height="100" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="miniatura" data-vista="interior" data-foto="img/veiculos/volkswagen-golf-1-6-tdi-interior.webp" data-alt="Volkswagen Golf visto por dentro (interior)" aria-label="Ver foto: Interior" aria-pressed="false">
+              <img src="img/veiculos/volkswagen-golf-1-6-tdi-interior.webp" alt="" width="150" height="100" loading="lazy" decoding="async">
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- RESUMO
+           Nome do carro, preço, os 4 dados mais importantes e os botões
+           para contactar o stand. Os ids são usados pelo js/veiculo.js -->
+      <section class="resumo" aria-labelledby="titulo-veiculo">
+        <!-- Nome do carro (marca e modelo) com a versão por baixo -->
+        <h1 id="titulo-veiculo">Volkswagen Golf <span>1.6 TDI Confortline</span></h1>
+
+        <!-- Preço em destaque -->
+        <p class="preco" id="preco-veiculo">13 900 €</p>
+
+        <!-- Destaques: cada caixa tem um rótulo pequeno e o valor (dentro do span com id) -->
+        <ul class="destaques">
+          <li><span class="destaque-rotulo">Ano</span> <span id="destaque-ano">2018</span></li>
+          <li><span class="destaque-rotulo">Quilómetros</span> <span id="destaque-km">120 000 km</span></li>
+          <li><span class="destaque-rotulo">Combustível</span> <span id="destaque-combustivel">Gasóleo</span></li>
+          <li><span class="destaque-rotulo">Caixa</span> <span id="destaque-caixa">Manual</span></li>
+        </ul>
+
+        <!-- Botões de ação: um salta para o formulário, o outro liga para o stand -->
+        <div class="resumo-acoes">
+          <a href="#contactar" class="btn btn-primario">Contactar o stand</a>
+          <a href="tel:+351239000000" class="btn btn-secundario">Ligar: 239 000 000</a>
+        </div>
+      </section>
+
+      <!-- INFORMAÇÃO DO VEÍCULO
+           Descrição em texto, ficha técnica em tabela e lista de equipamento. -->
+      <section class="informacao">
+        <!-- Descrição do carro -->
+        <h2>Descrição</h2>
+        <p id="descricao-veiculo">Volkswagen Golf económico e muito bem conservado, ideal para quem faz muitos quilómetros. Revisões em dia e garantia de 18 meses.</p>
+
+        <!-- Ficha técnica: tabela com uma linha por característica.
+             O "tabela-wrapper" deixa fazer scroll lateral se não couber no ecrã.
+             O js/veiculo.js volta a preencher o <tbody id="ficha-veiculo"> -->
+        <h2>Ficha técnica</h2>
+        <div class="tabela-wrapper">
+          <table class="ficha-tecnica">
+            <!-- Título da tabela, escondido no ecrã mas lido pelos leitores de ecrã -->
+            <caption class="sr-only" id="legenda-ficha">Ficha técnica do Volkswagen Golf</caption>
+            <tbody id="ficha-veiculo">
+              <tr><th scope="row">Marca</th><td>Volkswagen</td></tr>
+              <tr><th scope="row">Modelo</th><td>Golf</td></tr>
+              <tr><th scope="row">Versão</th><td>1.6 TDI Confortline</td></tr>
+              <tr><th scope="row">Ano</th><td>2018</td></tr>
+              <tr><th scope="row">Quilómetros</th><td>120 000 km</td></tr>
+              <tr><th scope="row">Combustível</th><td>Gasóleo</td></tr>
+              <tr><th scope="row">Potência</th><td>115 cv</td></tr>
+              <tr><th scope="row">Cilindrada</th><td>1598 cm³</td></tr>
+              <tr><th scope="row">Caixa</th><td>Manual, 5 velocidades</td></tr>
+              <tr><th scope="row">Portas</th><td>5</td></tr>
+              <tr><th scope="row">Lugares</th><td>5</td></tr>
+              <tr><th scope="row">Cor</th><td>Bege</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Lista de equipamento (1 coluna no telemóvel, 2 a partir de 600px) -->
+        <h2>Equipamento</h2>
+        <ul class="equipamento" id="equipamento-veiculo">
+          <li>Ar condicionado automático</li>
+          <li>Sensores de estacionamento</li>
+          <li>Cruise control</li>
+          <li>Apple CarPlay e Android Auto</li>
+          <li>Bluetooth</li>
+          <li>Jantes de liga leve 16"</li>
+        </ul>
+      </section>
+
+      <!-- CONTACTAR O STAND
+           Formulário para o cliente mostrar interesse neste carro.
+           O id="contactar" é o destino do botão "Contactar o stand" do resumo. -->
+      <aside id="contactar" class="contacto" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto">Contactar o stand</h2>
+        <p>Tem interesse neste carro? Deixe os seus dados e entramos em contacto consigo.</p>
+
+        <!-- Nota a explicar o asterisco dos campos obrigatórios -->
+        <p class="form-nota">Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.</p>
+
+        <!-- Formulário: cada campo tem a sua etiqueta (label) ligada pelo "for"/"id".
+             O js/formulario.js mostra as mensagens de erro em texto; o "novalidate"
+             desliga os balões do browser para aparecerem essas mensagens -->
+        <form class="form-contacto form-validado" action="#" method="post" novalidate>
+          <!-- Grupo com os dados de contacto do cliente -->
+          <fieldset>
+            <legend>Os seus dados</legend>
+
+            <!-- Nome do cliente (obrigatório); o <p class="erro"> recebe a mensagem de erro -->
+            <div class="campo">
+              <label for="nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required minlength="2" aria-describedby="nome-erro">
+              <p class="erro" id="nome-erro"></p>
+            </div>
+
+            <!-- Email do cliente (obrigatório; o browser valida o formato) -->
+            <div class="campo">
+              <label for="email">Email <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-erro">
+              <p class="erro" id="email-erro"></p>
+            </div>
+
+            <!-- Telefone (opcional): 9 dígitos, fixo começado por 2 ou telemóvel por 91, 92, 93 ou 96 -->
+            <div class="campo">
+              <label for="telefone">Telefone <span class="opcional">(opcional)</span></label>
+              <input type="tel" id="telefone" name="telefone" autocomplete="tel" pattern="(9[1236][0-9]{7}|2[0-9]{8})" title="9 dígitos, ex.: 912345678" aria-describedby="telefone-erro">
+              <p class="erro" id="telefone-erro"></p>
+            </div>
+          </fieldset>
+
+          <!-- Mensagem, já preenchida com o carro desta página (obrigatória) -->
+          <div class="campo">
+            <label for="mensagem">Mensagem <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <textarea id="mensagem" name="mensagem" rows="4" required minlength="10" aria-describedby="mensagem-erro">Olá, tenho interesse no Volkswagen Golf 1.6 TDI Confortline (2018). Ainda está disponível?</textarea>
+            <p class="erro" id="mensagem-erro"></p>
+          </div>
+
+          <!-- Botão de envio -->
+          <button type="submit" class="btn btn-primario">Enviar mensagem</button>
+
+          <!-- Mensagem de sucesso, anunciada pelos leitores de ecrã (aria-live) quando aparece -->
+          <p class="form-sucesso" aria-live="polite"></p>
+        </form>
+      </aside>
+
+    </div>
+
+    <!-- Ligação para voltar à listagem de veículos -->
+    <p class="voltar"><a href="veiculos.html">&larr; Voltar à listagem de veículos</a></p>
+  </main>
+
+  <!-- ===== FOOTER =====
+       Rodapé comum a todas as páginas:
+       apresentação e redes sociais, navegação e contactos do stand. -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grelha">
+        <!-- Coluna 1: apresentação do stand e redes sociais -->
+        <div class="footer-coluna">
+          <h2>GaragemFácil</h2>
+          <p>O teu stand automóvel virtual. Consulta, pesquisa e compara veículos sem sair de casa.</p>
+          <!-- Ícones das redes sociais desenhados em SVG -->
+          <div class="redes-sociais">
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna 2: ligações para as páginas do site -->
+        <div class="footer-coluna">
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="veiculos.html">Veículos</a></li>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="contactos.html">Contactos</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: morada, telefone, email e horário -->
+        <div class="footer-coluna">
+          <h2>Contactos</h2>
+          <ul>
+            <li>Rua do Stand, 123, Coimbra</li>
+            <li><a href="tel:+351239000000">+351 239 000 000</a></li>
+            <li><a href="mailto:geral@garagemfacil.pt">geral@garagemfacil.pt</a></li>
+            <li>Seg–Sáb: 9h00–19h00</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Direitos de autor (o ano é atualizado pelo js/main.js) -->
+      <p class="footer-copy">&copy; <span id="ano-atual">2026</span> GaragemFácil · Trabalho de Aplicações Web</p>
+    </div>
+  </footer>
+</body>
+</html>

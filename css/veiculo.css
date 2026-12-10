@@ -1,0 +1,311 @@
+/* ==========================================================
+   GaragemFácil · Página de detalhe do veículo (veiculo.html)
+   Os estilos base (header, footer, botões, cores e formulários)
+   estão em style.css.
+   Abordagem "mobile first": primeiro escreve-se o estilo para o
+   telemóvel (1 coluna) e depois as media queries ajustam para
+   576px e desktop (992px, 2 colunas).
+   ========================================================== */
+
+
+/* ---------- Área principal da página ----------
+   Espaço em cima e em baixo do conteúdo, entre o header e o footer. */
+.detalhe {
+  padding-top: var(--esp-3);
+  padding-bottom: var(--esp-5);
+}
+
+
+/* ---------- Caminho de navegação (breadcrumb) ---------- */
+
+/* Lista "Início / Veículos / nome do carro" em linha, sem marcadores */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1);
+  list-style: none;
+  margin: 0 0 var(--esp-3);
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+/* Barra "/" a separar cada item do anterior */
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--esp-1);
+  opacity: 0.6;
+}
+
+
+/* ---------- Grelha principal ----------
+   No telemóvel as 4 zonas ficam umas por baixo das outras,
+   pela ordem: galeria, resumo, informação e contacto. */
+.detalhe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "galeria"
+    "resumo"
+    "informacao"
+    "contacto";
+  gap: var(--esp-4);
+}
+
+/* Liga cada secção do HTML à sua zona da grelha */
+.galeria    { grid-area: galeria; }
+.resumo     { grid-area: resumo; }
+.informacao { grid-area: informacao; }
+.contacto   { grid-area: contacto; }
+
+
+/* ---------- Aviso de veículo não encontrado ---------- */
+
+/* Caixa de aviso mostrada pelo js/veiculo.js quando o id do endereço não existe */
+.aviso-veiculo {
+  max-width: none;
+  margin: 0 0 var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  border-left: 4px solid var(--cor-secundaria);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-alt);
+}
+
+/* ---------- Galeria ---------- */
+
+/* Foto principal: proporção 3:2 (a das fotos 900×600), cortada sem deformar e com cantos arredondados */
+.galeria-principal {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--raio);
+  background: var(--cor-fundo-alt);
+}
+
+/* Fila de 4 miniaturas por baixo da foto principal */
+.galeria-miniaturas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-2);
+  list-style: none;
+  margin: var(--esp-2) 0 0;
+  padding: 0;
+}
+
+/* Cada miniatura é um botão com a foto lá dentro e um contorno à volta */
+.miniatura {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--cor-borda);
+  border-radius: calc(var(--raio) / 2);
+  background: var(--cor-fundo-alt);
+  cursor: pointer;
+}
+
+/* Foto da miniatura com a mesma proporção da foto principal */
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Miniatura selecionada (ou com o rato/teclado em cima): contorno na cor principal */
+.miniatura:hover,
+.miniatura:focus-visible,
+.miniatura.ativa {
+  border-color: var(--cor-primaria);
+}
+
+
+/* ---------- Resumo ---------- */
+
+/* Nome do carro (o tamanho vem do h1 em style.css) */
+.resumo h1 {
+  margin: 0 0 var(--esp-2);
+}
+
+/* Versão do carro, numa linha própria e mais pequena */
+.resumo h1 span {
+  display: block;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--cor-texto-suave);
+}
+
+/* Preço grande e na cor principal */
+.preco {
+  margin: 0 0 var(--esp-3);
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+}
+
+/* Destaques em grelha de 2 colunas no telemóvel */
+.destaques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-2);
+  list-style: none;
+  margin: 0 0 var(--esp-4);
+  padding: 0;
+}
+
+/* Cada destaque é uma caixa com contorno e o valor a negrito */
+.destaques li {
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  font-weight: bold;
+}
+
+/* Rótulo pequeno em maiúsculas por cima do valor (ex.: "ANO") */
+.destaque-rotulo {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  color: var(--cor-texto-suave);
+}
+
+/* Botões de ação empilhados no telemóvel */
+.resumo-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+
+/* ---------- Descrição, ficha técnica e equipamento ---------- */
+
+/* Títulos das secções de informação e do formulário */
+.informacao h2,
+.contacto h2 {
+  margin: var(--esp-4) 0 var(--esp-3);
+  font-size: 1.375rem;
+}
+
+/* O primeiro título de cada secção não precisa de espaço em cima */
+.informacao h2:first-child,
+.contacto h2:first-child {
+  margin-top: 0;
+}
+
+/* Se a tabela não couber no ecrã, faz scroll só dentro desta caixa */
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+/* Tabela da ficha técnica a ocupar toda a largura */
+.ficha-tecnica {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Células da tabela com espaço interior e uma linha por baixo */
+.ficha-tecnica th,
+.ficha-tecnica td {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+/* Coluna dos nomes (Marca, Modelo...) mais suave que a dos valores */
+.ficha-tecnica th {
+  width: 45%;
+  font-weight: normal;
+  color: var(--cor-texto-suave);
+}
+
+/* Linhas pares com fundo cinzento claro, para facilitar a leitura */
+.ficha-tecnica tr:nth-child(even) {
+  background: var(--cor-fundo-alt);
+}
+
+/* Lista de equipamento numa coluna no telemóvel */
+.equipamento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-2);
+  margin: 0;
+  padding-left: var(--esp-4);
+}
+
+
+/* ---------- Contactar o stand ---------- */
+
+/* Caixa do formulário com contorno e cantos arredondados */
+.contacto {
+  padding: var(--esp-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  scroll-margin-top: calc(var(--altura-header) + var(--esp-3));
+}
+
+/* Botão "Enviar mensagem" a toda a largura */
+.form-contacto .btn {
+  width: 100%;
+}
+
+
+/* ---------- Voltar à listagem ---------- */
+
+/* Espaço por cima da ligação "Voltar" */
+.voltar {
+  margin-top: var(--esp-5);
+}
+
+
+/* ---------- Telemóvel grande (576px ou mais) ---------- */
+@media (min-width: 576px) {
+  /* Os 4 destaques passam a ficar numa só linha */
+  .destaques {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Botões de ação lado a lado */
+  .resumo-acoes {
+    flex-direction: row;
+  }
+
+  /* Os dois botões com a mesma largura */
+  .resumo-acoes .btn {
+    flex: 1;
+  }
+
+  /* Equipamento em 2 colunas */
+  .equipamento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ---------- Desktop (992px ou mais) ---------- */
+@media (min-width: 992px) {
+  /* Grelha em 2 colunas: galeria + resumo em cima,
+     informação + formulário em baixo */
+  .detalhe-grid {
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+      "galeria    resumo"
+      "informacao contacto";
+    gap: var(--esp-5) var(--esp-5);
+    align-items: start;
+  }
+
+  /* A coluna do resumo é mais estreita: destaques voltam a 2 por linha */
+  .destaques {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Botões de ação voltam a ficar empilhados */
+  .resumo-acoes {
+    flex-direction: column;
+  }
+
+  /* O formulário acompanha o scroll ao lado da ficha técnica, abaixo do header fixo */
+  .contacto {
+    position: sticky;
+    top: calc(var(--altura-header) + var(--esp-3));
+  }
+}

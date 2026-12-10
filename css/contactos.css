@@ -1,0 +1,127 @@
+/* ==========================================================
+   Contactos (contactos.html)
+   Estilos próprios da página. Header, footer, .container,
+   .btn, o banner do topo (.page-banner) e os estilos dos
+   formulários (.campo, .erro, .form-sucesso...) vêm de
+   css/style.css, porque são usados em mais do que uma página.
+   Mobile first: 576px, 768px e 992px.
+   ========================================================== */
+
+/* Espaçamento vertical das secções (mobile) */
+.contactos,
+.contactos-mapa {
+  padding-block: var(--esp-5);
+}
+
+/* Grelha principal: uma coluna no mobile */
+.contactos__grid {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+/* Títulos das secções sem margem por cima */
+.contactos h2,
+.contactos-mapa h2 {
+  margin-top: 0;
+}
+
+/* Informações: o address não fica em itálico */
+.contactos__info address {
+  font-style: normal;
+}
+
+/* Cada bloco de contacto (morada, telefone, email) */
+.contactos__info address p {
+  margin: 0 0 var(--esp-3);
+}
+
+/* Tabela do horário a toda a largura */
+.horario {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Linhas da tabela separadas por uma borda */
+.horario th,
+.horario td {
+  padding: var(--esp-2) 0;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+/* Horas alinhadas à direita */
+.horario td {
+  text-align: right;
+}
+
+/* Formulário: caixa com fundo claro e cantos arredondados */
+.contactos__form {
+  background: var(--cor-fundo-alt);
+  border-radius: var(--raio);
+  padding: var(--esp-4);
+}
+
+/* Botão de envio a toda a largura no mobile */
+.contactos__form .btn {
+  width: 100%;
+}
+
+/* Mapa: contentor com proporção fixa (4:3 no mobile) e fundo cinzento enquanto carrega */
+.mapa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--cor-borda);
+}
+
+/* O iframe ocupa todo o espaço do contentor do mapa */
+.mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Telemóvel grande (a partir de 576px): botão com a largura do texto */
+@media (min-width: 576px) {
+  /* Botão de envio deixa de ocupar a largura toda */
+  .contactos__form .btn {
+    width: auto;
+  }
+}
+
+/* Tablet (a partir de 768px) */
+@media (min-width: 768px) {
+  /* Tablet: mapa mais largo (16:9) */
+  .mapa {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Desktop (a partir de 992px): informações à esquerda, formulário à direita */
+@media (min-width: 992px) {
+  /* Desktop: mais espaçamento vertical */
+  .contactos,
+  .contactos-mapa {
+    padding-block: var(--esp-6);
+  }
+
+  /* Desktop: informações e formulário lado a lado */
+  .contactos__grid {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: start;
+  }
+
+  /* Desktop: mais espaço interior no formulário */
+  .contactos__form {
+    padding: var(--esp-5);
+  }
+
+  /* Desktop: mapa panorâmico (21:9) */
+  .mapa {
+    aspect-ratio: 21 / 9;
+  }
+}

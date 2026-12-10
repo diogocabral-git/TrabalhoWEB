@@ -1,0 +1,813 @@
+/* ==========================================================================
+   GaragemFácil — estilos base comuns a todas as páginas
+   Abordagem mobile-first: o CSS sem media query é o do telemóvel e as
+   media queries (no fim do ficheiro) acrescentam o layout para ecrãs maiores.
+   Pontos de quebra usados em todo o site: 576px, 768px, 992px e 1200px.
+
+   Organização do ficheiro (do geral para o específico):
+   1. Variáveis   2. Base   3. Layout   4. Componentes
+   5. Utilitários   6. Media queries   7. Menos movimento
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Variáveis
+   ========================================================================== */
+
+/* Paleta de cores (nomes pela função, não pela cor), escala de espaçamentos,
+   tipo de letra, cantos, sombras e medidas usadas em todo o site */
+:root {
+  /* Cores da marca (do logótipo) */
+  --cor-primaria: #0a4d56;           /* azul petróleo */
+  --cor-primaria-escura: #073840;
+  --cor-secundaria: #ff8210;         /* laranja */
+  --cor-secundaria-escura: #e06f05;
+
+  /* Neutros: texto, fundos e bordas */
+  --cor-texto: #222222;
+  --cor-texto-suave: #5f6b6d;
+  --cor-texto-rodape: #e6eeef;
+  --cor-branco: #ffffff;
+  --cor-fundo: #ffffff;
+  --cor-fundo-alt: #f2f4f5;
+  --cor-borda: #dde2e4;
+  --cor-borda-campo: #cbd5e1;
+  --cor-linha-clara: rgb(255 255 255 / 0.2);   /* linhas finas sobre o fundo escuro do rodapé */
+  --cor-linha-clara-forte: rgb(255 255 255 / 0.4);
+
+  /* Cores de estado (formulários e mensagens) */
+  --cor-erro: #b91c1c;
+  --cor-sucesso: #166534;
+  --cor-sucesso-fundo: #dcfce7;
+
+  /* Escala de espaçamentos: todos os margin, padding e gap saem daqui */
+  --esp-1: 0.25rem;   /*  4px: entre ícone e texto */
+  --esp-2: 0.5rem;    /*  8px: dentro de botões e etiquetas */
+  --esp-3: 1rem;      /* 16px: entre parágrafos, padding de cartões */
+  --esp-4: 1.5rem;    /* 24px: gap das grelhas, margem lateral */
+  --esp-5: 2rem;      /* 32px: entre blocos dentro de uma secção */
+  --esp-6: 4rem;      /* 64px: entre secções */
+
+  /* Tipo de letra, cantos, sombras e medidas fixas */
+  --fonte: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --raio: 8px;
+  --raio-campo: 6px;
+  --sombra: 0 2px 8px rgb(0 0 0 / 0.08);
+  --sombra-forte: 0 6px 18px rgb(0 0 0 / 0.14);
+  --sombra-foco: 0 0 0 3px rgb(10 77 86 / 0.2);
+  --largura-max: 1200px;
+  --altura-header: 64px;
+  --transicao: 0.2s ease;
+}
+
+
+/* ==========================================================================
+   2. Base: reset, corpo, títulos, links e imagens
+   ========================================================================== */
+
+/* As larguras passam a incluir o padding e a borda (mais fácil de calcular) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 100% = 16px e respeita o tamanho de letra escolhido pelo utilizador no browser */
+html {
+  font-size: 100%;
+}
+
+/* Corpo da página: tipo de letra, cores base e coluna flex para o footer ficar sempre em baixo */
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* O conteúdo principal ocupa o espaço livre, empurrando o footer para o fundo */
+main {
+  flex: 1;
+}
+
+/* Imagens nunca ultrapassam a largura do contentor (importante na responsividade) */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Cor base dos links (ficam sublinhados, para não se distinguirem só pela cor) */
+a {
+  color: var(--cor-primaria);
+}
+
+/* Cor dos links ao passar o rato */
+a:hover {
+  color: var(--cor-secundaria-escura);
+}
+
+/* Estilo comum a todos os títulos: mais espaço antes do que depois, para ficarem
+   ligados ao texto que introduzem */
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  margin: 0 0 var(--esp-2);
+  color: var(--cor-primaria);
+}
+
+/* Tamanhos dos títulos: o clamp() faz o tamanho crescer com a largura do ecrã,
+   entre o valor do telemóvel (mínimo) e o do desktop (máximo) */
+h1 { font-size: clamp(2rem, 5vw, 2.5rem); }
+h2 { font-size: clamp(1.625rem, 4vw, 2rem); }
+h3 { font-size: clamp(1.375rem, 3vw, 1.5rem); }
+h4 { font-size: clamp(1.125rem, 2.5vw, 1.25rem); }
+
+/* Parágrafos: espaço por baixo e no máximo ~65 caracteres por linha (leitura confortável) */
+p {
+  margin: 0 0 var(--esp-3);
+  max-width: 65ch;
+}
+
+/* Remove margens e recuo por defeito das listas */
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Contorno laranja visível ao navegar com o teclado (acessibilidade) */
+:focus-visible {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   3. Layout: contentor, secções, header e footer
+   ========================================================================== */
+
+/* Contentor: ocupa a largura toda até 1200px e fica centrado, com margem lateral */
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: var(--esp-3);
+}
+
+/* Espaçamento vertical de cada secção da página */
+.seccao {
+  padding-block: var(--esp-5);
+}
+
+/* Variante de secção com fundo cinzento claro, para alternar secções */
+.seccao--alt {
+  background-color: var(--cor-fundo-alt);
+}
+
+/* Espaço por baixo do título de uma secção */
+.titulo-seccao {
+  margin-bottom: var(--esp-4);
+}
+
+/* Banner do topo das páginas Sobre nós e Contactos: fundo na cor primária e texto branco */
+.page-banner {
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  padding-block: var(--esp-5);
+  text-align: center;
+}
+
+/* Título do banner a branco */
+.page-banner h1 {
+  margin: 0 0 var(--esp-2);
+  color: var(--cor-branco);
+}
+
+/* Frase de apresentação do banner: centrada e um pouco mais transparente */
+.page-banner p {
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* ---------- Header ---------- */
+
+/* Barra do topo fixa ao fazer scroll (sticky), com linha e sombra por baixo */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra);
+}
+
+/* Dentro do cabeçalho: logo à esquerda e botão/menu à direita */
+.site-header > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: var(--altura-header);
+}
+
+/* ---------- Footer ---------- */
+
+/* Rodapé com fundo azul e texto claro */
+.site-footer {
+  margin-top: var(--esp-5);
+  padding: var(--esp-5) 0 var(--esp-3);
+  background-color: var(--cor-primaria);
+  color: var(--cor-texto-rodape);
+}
+
+/* Links do rodapé a branco */
+.site-footer a {
+  color: var(--cor-branco);
+  text-decoration: none;
+}
+
+/* Links do rodapé a laranja e sublinhados ao passar o rato */
+.site-footer a:hover {
+  color: var(--cor-secundaria);
+  text-decoration: underline;
+}
+
+/* Títulos das colunas do rodapé (mais pequenos que os h2 normais) */
+.site-footer h2 {
+  font-size: 1.125rem;
+  color: var(--cor-branco);
+  margin-bottom: var(--esp-3);
+}
+
+/* Colunas do rodapé: uma por baixo da outra no telemóvel */
+.footer-grelha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+}
+
+/* Listas do rodapé sem marcadores */
+.footer-coluna ul {
+  list-style: none;
+}
+
+/* Espaço entre os itens das listas do rodapé */
+.footer-coluna li {
+  margin-bottom: var(--esp-2);
+}
+
+/* Linha de direitos de autor no fundo do rodapé */
+.footer-copy {
+  max-width: none;
+  margin: var(--esp-4) 0 0;
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--cor-linha-clara);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   4. Componentes: logótipo, menu, botões, cartões e formulários
+   ========================================================================== */
+
+/* ---------- Link "Saltar para o conteúdo" ---------- */
+
+/* Fica fora do ecrã até receber o foco com a tecla Tab */
+.saltar {
+  position: absolute;
+  left: -9999px;
+  z-index: 200;
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  border-radius: var(--raio);
+}
+
+/* Com o foco, aparece no canto superior esquerdo */
+.saltar:focus {
+  left: var(--esp-3);
+  top: var(--esp-3);
+}
+
+/* ---------- Logótipo ---------- */
+
+/* Logótipo em texto: "Garagem" a azul e "Fácil" a laranja; liga sempre ao index.html */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+/* Parte "Fácil" do logótipo a laranja */
+.logo span {
+  color: var(--cor-secundaria);
+}
+
+/* O logótipo mantém a cor ao passar o rato */
+.logo:hover {
+  color: var(--cor-primaria);
+}
+
+/* ---------- Menu ---------- */
+
+/* Botão hambúrguer (44×44px, a área mínima para tocar com o dedo) */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: none;
+  border-radius: var(--raio);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* As três linhas do botão hambúrguer */
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  border-radius: 2px;
+  background-color: var(--cor-primaria);
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+/* Com o menu aberto, a linha de cima roda para formar o "X" */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+/* Linha do meio desaparece com o menu aberto */
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+/* Linha de baixo roda para completar o "X" */
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Menu: escondido no mobile, aberto com a classe .aberto (posta pelo js/main.js) */
+.site-nav {
+  display: none;
+  width: 100%;
+  padding-bottom: var(--esp-3);
+}
+
+/* Menu visível quando o JavaScript lhe junta a classe .aberto */
+.site-nav.aberto {
+  display: block;
+}
+
+/* Lista de links do menu na vertical (telemóvel) */
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cada link do menu: área grande para tocar e linha separadora */
+.site-nav a {
+  display: block;
+  padding: 0.75rem var(--esp-2);
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* O último link não tem linha separadora */
+.site-nav li:last-child a {
+  border-bottom: none;
+}
+
+/* Link ao passar o rato ou com o foco do teclado: laranja e sublinhado */
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--cor-secundaria-escura);
+  text-decoration: underline;
+}
+
+/* Página atual: distingue-se por mais do que a cor (barra lateral laranja) */
+.site-nav a[aria-current="page"] {
+  color: var(--cor-primaria);
+  border-left: 4px solid var(--cor-secundaria);
+}
+
+/* ---------- Botões ---------- */
+
+/* Botão base: só contorno na cor primária */
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-4);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background-color: transparent;
+  color: var(--cor-primaria);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao),
+    border-color var(--transicao);
+}
+
+/* Botão base ao passar o rato: fundo azul e texto branco */
+.btn:hover {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+/* Botão principal (ação mais importante): fundo laranja.
+   O texto é escuro porque branco sobre laranja não chega ao contraste mínimo de 4.5:1 */
+.btn-primario {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  color: var(--cor-texto);
+}
+
+/* Botão principal ao passar o rato: laranja mais escuro */
+.btn-primario:hover {
+  background-color: var(--cor-secundaria-escura);
+  border-color: var(--cor-secundaria-escura);
+  color: var(--cor-texto);
+}
+
+/* Botão secundário (ex.: "Ligar", "Contactar"): só contorno, sem fundo */
+.btn-secundario {
+  background: transparent;
+  color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+/* Botão que ocupa toda a largura disponível */
+.btn-bloco {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- Grelha e cartão de veículo ---------- */
+
+/* Grelha de cartões: 1 coluna no telemóvel (mais colunas nas media queries) */
+.grelha-veiculos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-4);
+}
+
+/* Cartão de veículo: caixa branca com borda, cantos arredondados e sombra */
+.card-veiculo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+/* Cartão sobe ligeiramente e ganha sombra ao passar o rato */
+.card-veiculo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-forte);
+}
+
+/* Espaço da fotografia com proporção 4:3 (todas as fotos da grelha ficam iguais) */
+.card-veiculo__foto {
+  aspect-ratio: 4 / 3;
+  background-color: var(--cor-fundo-alt);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Fotografia dentro do cartão: preenche o espaço e é cortada sem se deformar */
+.card-veiculo__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Zona de texto do cartão, em coluna */
+.card-veiculo__corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--esp-3);
+}
+
+/* Nome do veículo (mais pequeno que um h3 normal, para caber no cartão) */
+.card-veiculo__corpo h3 {
+  margin-bottom: var(--esp-1);
+  font-size: 1.25rem;
+}
+
+/* Linha de informação: ano, combustível e quilómetros */
+.card-veiculo__info {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  margin-bottom: var(--esp-2);
+}
+
+/* Preço do veículo em destaque, na cor primária */
+.card-veiculo__preco {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin-bottom: var(--esp-3);
+}
+
+/* Empurra o botão para o fundo do cartão, alinhando cartões com alturas diferentes */
+.card-veiculo__corpo .btn {
+  margin-top: auto;
+}
+
+/* ---------- Redes sociais (rodapé) ---------- */
+
+/* Ícones das redes sociais lado a lado */
+.redes-sociais {
+  display: flex;
+  gap: var(--esp-3);
+}
+
+/* Cada ícone dentro de um círculo de 44px (área mínima de toque) */
+.redes-sociais a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cor-linha-clara-forte);
+  border-radius: 50%;
+}
+
+/* Tamanho e cor dos ícones SVG (usam a cor do texto do link) */
+.redes-sociais svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ---------- Formulários ---------- */
+
+/* Campos de texto, listas e caixas de texto: largura toda e mesmo aspeto em todo o site */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--esp-2) 0.75rem;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-campo);
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: var(--cor-branco);
+}
+
+/* Campo selecionado: borda azul e brilho suave (o contorno do :focus-visible mantém-se) */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: var(--sombra-foco);
+}
+
+/* A caixa de texto só se redimensiona na vertical */
+textarea {
+  resize: vertical;
+}
+
+/* Etiquetas dos campos de formulário, por cima de cada campo */
+label {
+  display: block;
+  margin-bottom: var(--esp-1);
+  font-weight: 600;
+}
+
+/* Nota no topo do formulário a explicar o asterisco dos campos obrigatórios */
+.form-nota {
+  margin: 0 0 var(--esp-3);
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Asterisco dos campos obrigatórios, na cor de erro */
+.obrigatorio {
+  color: var(--cor-erro);
+}
+
+/* Indicação "(opcional)" em cor mais suave e sem negrito */
+.opcional {
+  font-weight: 400;
+  color: var(--cor-texto-suave);
+}
+
+/* Grupo de campos (fieldset): sem a borda por defeito do browser */
+fieldset {
+  border: 0;
+  margin: 0 0 var(--esp-3);
+  padding: 0;
+}
+
+/* Título do grupo de campos (legend) */
+legend {
+  margin-bottom: var(--esp-2);
+  padding: 0;
+  font-weight: 700;
+  color: var(--cor-primaria);
+}
+
+/* Cada campo: etiqueta por cima e espaço por baixo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--esp-3);
+}
+
+/* Campo com erro: borda vermelha (a classe .campo--erro é posta pelo js/formulario.js) */
+.campo--erro input,
+.campo--erro select,
+.campo--erro textarea {
+  border-color: var(--cor-erro);
+}
+
+/* Mensagem de erro em texto por baixo do campo (com ícone, para não depender só da cor) */
+.erro {
+  margin: var(--esp-1) 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cor-erro);
+}
+
+/* Ícone "⚠" antes da mensagem de erro */
+.erro::before {
+  content: "⚠ ";
+}
+
+/* A mensagem de erro não ocupa espaço enquanto está vazia */
+.erro:empty {
+  display: none;
+}
+
+/* Mensagem de sucesso depois de enviar (anunciada pelo aria-live) */
+.form-sucesso {
+  margin: var(--esp-3) 0 0;
+  padding: var(--esp-3);
+  border-radius: var(--raio);
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+  font-weight: 600;
+}
+
+/* Ícone "✓" antes da mensagem de sucesso */
+.form-sucesso::before {
+  content: "✓ ";
+}
+
+/* Mensagem de sucesso escondida enquanto está vazia */
+.form-sucesso:empty {
+  display: none;
+}
+
+
+/* ==========================================================================
+   5. Utilitários
+   ========================================================================== */
+
+/* Texto só para leitores de ecrã (escondido no ecrã, mas lido em voz alta) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* ==========================================================================
+   6. Media queries (do menor para o maior)
+   ========================================================================== */
+
+/* ---------- Telemóvel grande (a partir de 576px) ---------- */
+@media (min-width: 576px) {
+  /* Grelha de veículos com 2 colunas */
+  .grelha-veiculos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Tablet (a partir de 768px) ---------- */
+@media (min-width: 768px) {
+  /* Margem lateral maior a partir do tablet */
+  .container {
+    padding-inline: var(--esp-4);
+  }
+
+  /* Mais espaço vertical nas secções */
+  .seccao {
+    padding-block: var(--esp-6);
+  }
+
+  /* Banner do topo mais alto */
+  .page-banner {
+    padding-block: var(--esp-6);
+  }
+
+  /* Logótipo um pouco maior */
+  .logo {
+    font-size: 1.75rem;
+  }
+
+  /* Hambúrguer escondido: o menu passa a estar sempre visível */
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Menu sempre visível e alinhado à direita do logo */
+  .site-nav,
+  .site-nav.aberto {
+    display: block;
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  /* Links do menu lado a lado na horizontal */
+  .site-nav ul {
+    flex-direction: row;
+    gap: var(--esp-1);
+  }
+
+  /* Links do menu sem linha separadora e com cantos arredondados */
+  .site-nav a {
+    padding: var(--esp-2) 0.75rem;
+    border-bottom: none;
+    border-radius: var(--raio);
+  }
+
+  /* Página atual: fundo cinzento e barra laranja por baixo (em vez de ao lado) */
+  .site-nav a[aria-current="page"] {
+    background-color: var(--cor-fundo-alt);
+    border-left: none;
+    border-bottom: 3px solid var(--cor-secundaria);
+    border-radius: var(--raio) var(--raio) 0 0;
+  }
+
+  /* Rodapé em 2 colunas */
+  .footer-grelha {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- Portátil (a partir de 992px) ---------- */
+@media (min-width: 992px) {
+  /* Grelha de veículos com 3 colunas */
+  .grelha-veiculos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Rodapé em 3 colunas (a primeira mais larga) */
+  .footer-grelha {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   7. Menos movimento
+   ========================================================================== */
+
+/* Deslocação suave nos links internos, só para quem não pediu menos movimento */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Quem pediu menos movimento no sistema operativo não vê animações nem transições */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

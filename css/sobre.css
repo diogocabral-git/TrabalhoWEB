@@ -1,0 +1,183 @@
+/* ==========================================================
+   Sobre nós (sobre.html)
+   Estilos próprios da página. Header, footer, .container,
+   .btn, .btn-secundario e o banner do topo (.page-banner)
+   vêm de css/style.css.
+   Mobile first: 576px, 768px e 992px.
+   ========================================================== */
+
+/* Espaçamento vertical de cada secção (mobile) */
+.sobre-historia,
+.sobre-valores,
+.sobre-equipa,
+.sobre-cta {
+  padding-block: var(--esp-5);
+}
+
+/* Títulos das secções centrados */
+.sobre-valores h2,
+.sobre-equipa h2,
+.sobre-cta h2 {
+  text-align: center;
+  margin-top: 0;
+}
+
+/* História: grelha com uma coluna no mobile */
+.sobre-historia__grid {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+/* Título da história sem margem por cima */
+.sobre-historia__texto h2 {
+  margin-top: 0;
+}
+
+/* Fotografia do stand: proporção 4:3, cortada sem deformar e com cantos arredondados */
+.sobre-historia__imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+  background: var(--cor-borda);
+}
+
+/* Valores: secção com fundo alternativo */
+.sobre-valores {
+  background: var(--cor-fundo-alt);
+}
+
+/* Listas em grelha, sem marcadores */
+.valores-grid,
+.equipa-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-4);
+}
+
+/* Cartão de cada vantagem: fundo branco, cantos arredondados e sombra */
+.valor {
+  background: var(--cor-branco);
+  border-radius: var(--raio);
+  padding: var(--esp-4);
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+/* Círculo laranja com o ícone da vantagem */
+.valor__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--cor-secundaria);
+  color: var(--cor-texto);
+  font-size: 1.25rem;
+}
+
+/* Título do cartão */
+.valor h3 {
+  margin: var(--esp-3) 0 var(--esp-2);
+  font-size: 1.125rem;
+}
+
+/* Texto do cartão */
+.valor p {
+  margin: 0;
+}
+
+/* Equipa: cartão de cada membro centrado */
+.membro {
+  text-align: center;
+}
+
+/* Fotografia redonda do membro da equipa (cortada em círculo sem deformar) */
+.membro__foto {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto var(--esp-3);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cor-borda);
+}
+
+/* Nome do membro da equipa */
+.membro h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Função do membro, em cor mais suave */
+.membro p {
+  margin: var(--esp-1) auto 0;
+  color: var(--cor-texto-suave);
+}
+
+/* Chamada para ação: secção centrada com fundo alternativo */
+.sobre-cta {
+  text-align: center;
+  background: var(--cor-fundo-alt);
+}
+
+/* Frase da chamada para ação centrada (o max-width dos parágrafos alinhava-a à esquerda) */
+.sobre-cta p {
+  margin-inline: auto;
+}
+
+/* Botões da chamada para ação: empilhados no mobile */
+.sobre-cta__botoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  align-items: center;
+  margin-top: var(--esp-3);
+}
+
+/* Telemóvel grande (a partir de 576px) */
+@media (min-width: 576px) {
+  /* Cartões das vantagens em 2 colunas */
+  .valores-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Botões lado a lado */
+  .sobre-cta__botoes {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* Tablet (a partir de 768px) */
+@media (min-width: 768px) {
+  /* Equipa em 3 colunas */
+  .equipa-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop (a partir de 992px) */
+@media (min-width: 992px) {
+  /* Mais espaçamento vertical nas secções */
+  .sobre-historia,
+  .sobre-valores,
+  .sobre-equipa,
+  .sobre-cta {
+    padding-block: var(--esp-6);
+  }
+
+  /* Texto e imagem lado a lado */
+  .sobre-historia__grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--esp-5);
+  }
+
+  /* Cartões das vantagens em 4 colunas */
+  .valores-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
