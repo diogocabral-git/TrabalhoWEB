@@ -7,13 +7,7 @@
 //    espaço principal e marca a miniatura como selecionada.
 // ==========================================================
 
-/* ---------- Funções de formatação ---------- */
-
-/* Escreve um número com espaço nos milhares (ex.: 120000 → "120 000").
-   A expressão regular encontra cada posição seguida de grupos de 3 dígitos */
-function formatarNumero(numero) {
-  return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
+/* A função formatarNumero() está em js/dados-veiculos.js */
 
 /* Texto curto de cada vista, usado no "alt" da foto principal */
 const DESCRICAO_VISTAS = {
@@ -108,6 +102,15 @@ if (veiculo) {
   document.querySelector("#mensagem").value =
     `Olá, tenho interesse no ${nomeCompleto} (${veiculo.ano}). Ainda está disponível?`;
 
+  /* Carro reservado: mostra a etiqueta e o aviso, e muda a mensagem
+     do formulário para pedir que avisem se o carro voltar a ficar livre */
+  if (veiculo.reservado) {
+    document.querySelector("#etiqueta-reservado").hidden = false;
+    document.querySelector("#aviso-reservado").hidden = false;
+    document.querySelector("#mensagem").value =
+      `Olá, vi que o ${nomeCompleto} (${veiculo.ano}) está reservado. Podem avisar-me se voltar a ficar disponível?`;
+  }
+
   /* Fotos: cada miniatura sabe a sua vista (data-vista); o caminho da foto é
      img/veiculos/<id>-<vista>.webp, igual para todos os carros */
   document.querySelectorAll(".miniatura").forEach((botao) => {
@@ -149,3 +152,74 @@ miniaturas.forEach((botao) => {
     botao.setAttribute("aria-pressed", "true");
   });
 });
+
+/* ---------- Favoritos ---------- */
+
+/* Carro mostrado na página: o pedido no endereço ou, se não houver, o primeiro da lista (o Golf do HTML) */
+const carroDaPagina = veiculo || VEICULOS[0];
+const botaoFavorito = document.querySelector("#botao-favorito");
+
+/* Atualiza o texto do botão conforme o carro está ou não nos favoritos */
+function mostrarEstadoFavorito() {
+  const favorito = eFavorito(carroDaPagina.id);
+  botaoFavorito.setAttribute("aria-pressed", favorito);
+  botaoFavorito.textContent = favorito ? "♥ Nos favoritos" : "♡ Guardar nos favoritos";
+}
+
+/* Ao clicar, põe ou tira dos favoritos e atualiza o botão */
+botaoFavorito.addEventListener("click", () => {
+  alternarFavorito(carroDaPagina.id);
+  mostrarEstadoFavorito();
+});
+
+/* Mostra o estado certo logo ao abrir a página */
+mostrarEstadoFavorito();
+
+/* ---------- Comparador ---------- */
+
+/* O link "Comparar com outro carro" leva este carro já escolhido como 1.º carro */
+document.querySelector("#link-comparar").href = `comparar.html?a=${carroDaPagina.id}`;
+
+/* ---------- Simulador de crédito ---------- */
+
+/* Taxa de juro anual usada no simulador (7,5%) */
+const TAXA_ANUAL = 0.075;
+
+/* Campos do simulador e sítios onde se escreve o resultado */
+const campoEntrada = document.querySelector("#entrada");
+const campoPrazo = document.querySelector("#prazo");
+const saidaPrestacao = document.querySelector("#prestacao");
+const notaSimulador = document.querySelector("#simulador-nota");
+
+/* Calcula e mostra a prestação mensal com a fórmula das prestações constantes:
+   prestação = capital × i / (1 − (1 + i)^−n), com i = taxa mensal e n = número de meses */
+function calcularPrestacao() {
+  const preco = carroDaPagina.preco;
+
+  /* A entrada fica entre 0 e o preço do carro (se o campo estiver vazio, conta como 0) */
+  const entrada = Math.min(Math.max(Number(campoEntrada.value) || 0, 0), preco);
+  const meses = Number(campoPrazo.value);
+  const capital = preco - entrada;
+  const taxaMensal = TAXA_ANUAL / 12;
+
+  /* Prestação arredondada às unidades; se a entrada pagar tudo, a prestação é 0 */
+  const prestacao = capital > 0
+    ? capital * taxaMensal / (1 - Math.pow(1 + taxaMensal, -meses))
+    : 0;
+
+  /* Mostra o resultado e a nota com o valor financiado e o total pago */
+  saidaPrestacao.textContent = `${formatarNumero(Math.round(prestacao))} €/mês`;
+  notaSimulador.textContent =
+    `Valor financiado: ${formatarNumero(capital)} € · Total pago em prestações: ` +
+    `${formatarNumero(Math.round(prestacao * meses))} €. Valores indicativos, com TAN de 7,5%.`;
+}
+
+/* Recalcula sempre que se escreve na entrada ou se muda o prazo */
+campoEntrada.addEventListener("input", calcularPrestacao);
+campoPrazo.addEventListener("change", calcularPrestacao);
+
+/* Não deixa o formulário ser enviado (ex.: ao carregar Enter na entrada) */
+document.querySelector("#simulador").addEventListener("submit", (evento) => evento.preventDefault());
+
+/* Primeiro cálculo, logo ao abrir a página */
+calcularPrestacao();

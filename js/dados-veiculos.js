@@ -7,12 +7,17 @@
 //   <id>.webp           → foto do cartão (600×450)
 //   <id>-frente.webp    → fotos da galeria (900×600), também
 //   <id>-lateral.webp     -traseira e -interior
+// Os cartões do Início e da página Veículos também são criados a partir
+// desta lista (js/cartoes.js), por isso basta mudar os dados aqui:
+//   reservado: true → mostra a etiqueta "Reservado"
+//   destaque: true  → o carro aparece nos destaques da página Início
 // ==========================================================
 
 /* Cada objeto é um carro: dados do resumo, da ficha técnica e do equipamento */
 const VEICULOS = [
   {
     id: "volkswagen-golf-1-6-tdi",
+    destaque: true,
     marca: "Volkswagen", modelo: "Golf", versao: "1.6 TDI Confortline",
     ano: 2018, km: 120000, combustivel: "Gasóleo", caixa: "Manual, 5 velocidades",
     preco: 13900, potencia: "115 cv", cilindrada: "1598 cm³", portas: 5, lugares: 5, cor: "Bege",
@@ -21,6 +26,7 @@ const VEICULOS = [
   },
   {
     id: "renault-clio-1-0-tce",
+    destaque: true,
     marca: "Renault", modelo: "Clio", versao: "1.0 TCe Intens",
     ano: 2021, km: 38500, combustivel: "Gasolina", caixa: "Manual, 5 velocidades",
     preco: 15900, potencia: "90 cv", cilindrada: "999 cm³", portas: 5, lugares: 5, cor: "Vermelho",
@@ -29,6 +35,7 @@ const VEICULOS = [
   },
   {
     id: "bmw-serie-1-116d",
+    destaque: true,
     marca: "BMW", modelo: "Série 1", versao: "116d Line Sport",
     ano: 2018, km: 115000, combustivel: "Gasóleo", caixa: "Manual, 6 velocidades",
     preco: 17900, potencia: "116 cv", cilindrada: "1496 cm³", portas: 5, lugares: 5, cor: "Preto",
@@ -37,14 +44,17 @@ const VEICULOS = [
   },
   {
     id: "peugeot-208-e-208",
+    destaque: true,
     marca: "Peugeot", modelo: "208", versao: "e-208 Allure",
     ano: 2022, km: 21000, combustivel: "Elétrico", caixa: "Automática",
+    reservado: true,
     preco: 22900, potencia: "136 cv", cilindrada: "Bateria de 50 kWh", portas: 5, lugares: 5, cor: "Azul",
     descricao: "Peugeot e-208 100% elétrico, com cerca de 340 km de autonomia. Carregamento rápido e quadrante digital 3D.",
     equipamento: ["Quadrante digital 3D", "Carregamento rápido", "Câmara de marcha-atrás", "Ar condicionado automático", "Apple CarPlay e Android Auto", "Faróis LED"]
   },
   {
     id: "toyota-yaris-hybrid",
+    destaque: true,
     marca: "Toyota", modelo: "Yaris", versao: "Hybrid Comfort",
     ano: 2020, km: 55000, combustivel: "Híbrido", caixa: "Automática",
     preco: 16400, potencia: "116 cv", cilindrada: "1490 cm³", portas: 5, lugares: 5, cor: "Branco",
@@ -53,6 +63,7 @@ const VEICULOS = [
   },
   {
     id: "seat-leon-1-5-tsi",
+    destaque: true,
     marca: "Seat", modelo: "Leon", versao: "1.5 TSI Style",
     ano: 2020, km: 63000, combustivel: "Gasolina", caixa: "Manual, 6 velocidades",
     preco: 16900, potencia: "130 cv", cilindrada: "1498 cm³", portas: 5, lugares: 5, cor: "Azul",
@@ -116,3 +127,10 @@ const VEICULOS = [
     equipamento: ["Toyota Safety Sense", "Cruise control adaptativo", "Câmara de marcha-atrás", "Ar condicionado bizona", "Sensores de estacionamento", "Jantes de liga leve 18\""]
   }
 ];
+
+/* Escreve um número com espaço nos milhares (ex.: 120000 → "120 000").
+   Usada nos cartões (js/cartoes.js) e na página de detalhe (js/veiculo.js).
+   A expressão regular encontra cada posição seguida de grupos de 3 dígitos */
+function formatarNumero(numero) {
+  return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}

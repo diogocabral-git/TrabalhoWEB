@@ -20,6 +20,11 @@
   <script src="js/main.js" defer></script>
   <!-- JavaScript partilhado: lista de modelos que depende da marca (usado aqui e na página Veículos). O "defer" mantém a ordem dos scripts -->
   <script src="js/modelos.js" defer></script>
+  <!-- Dados dos carros e função que cria os cartões (têm de vir antes do js/inicio.js, que as usa) -->
+  <script src="js/dados-veiculos.js" defer></script>
+  <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/cartoes.js" defer></script>
   <!-- JavaScript desta página: liga a lista de marcas à lista de modelos da pesquisa rápida -->
   <script src="js/inicio.js" defer></script>
 </head>
@@ -119,95 +124,11 @@
           <a class="destaques__ver-todos" href="veiculos.html">Ver todos</a>
         </div>
         <!-- Grelha de cartões: 1 coluna no mobile, 2 no tablet e 3 no desktop (css/style.css).
-             Cada cartão tem um espaço para a foto, o nome, os dados principais, o preço
-             e o botão que abre a página de detalhe do veículo -->
-        <div class="grelha-veiculos">
-            <!-- Cartão 1: Volkswagen Golf 1.6 TDI -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/volkswagen-golf-1-6-tdi.webp" alt="Volkswagen Golf 1.6 TDI" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>Volkswagen Golf 1.6 TDI</h3>
-                <p class="card-veiculo__info">2018 · Gasóleo · 120 000 km</p>
-                <p class="card-veiculo__preco">13 900 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=volkswagen-golf-1-6-tdi">Ver detalhes</a>
-              </div>
-            </article>
-            <!-- Cartão 2: Renault Clio 1.0 TCe -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/renault-clio-1-0-tce.webp" alt="Renault Clio 1.0 TCe" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>Renault Clio 1.0 TCe</h3>
-                <p class="card-veiculo__info">2021 · Gasolina · 38 500 km</p>
-                <p class="card-veiculo__preco">15 900 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=renault-clio-1-0-tce">Ver detalhes</a>
-              </div>
-            </article>
-            <!-- Cartão 3: BMW Série 1 116d -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/bmw-serie-1-116d.webp" alt="BMW Série 1 116d" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>BMW Série 1 116d</h3>
-                <p class="card-veiculo__info">2018 · Gasóleo · 115 000 km</p>
-                <p class="card-veiculo__preco">17 900 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=bmw-serie-1-116d">Ver detalhes</a>
-              </div>
-            </article>
-            <!-- Cartão 4: Peugeot 208 e-208 -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/peugeot-208-e-208.webp" alt="Peugeot 208 e-208" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>Peugeot 208 e-208</h3>
-                <p class="card-veiculo__info">2022 · Elétrico · 21 000 km</p>
-                <p class="card-veiculo__preco">22 900 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=peugeot-208-e-208">Ver detalhes</a>
-              </div>
-            </article>
-            <!-- Cartão 5: Toyota Yaris Hybrid -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/toyota-yaris-hybrid.webp" alt="Toyota Yaris Hybrid" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>Toyota Yaris Hybrid</h3>
-                <p class="card-veiculo__info">2020 · Híbrido · 55 000 km</p>
-                <p class="card-veiculo__preco">16 400 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=toyota-yaris-hybrid">Ver detalhes</a>
-              </div>
-            </article>
-            <!-- Cartão 6: Seat Leon 1.5 TSI -->
-            <article class="card-veiculo">
-              <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                   enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-              <div class="card-veiculo__foto">
-                <img src="img/veiculos/seat-leon-1-5-tsi.webp" alt="Seat Leon 1.5 TSI" width="600" height="450" loading="lazy" decoding="async">
-              </div>
-              <div class="card-veiculo__corpo">
-                <h3>Seat Leon 1.5 TSI</h3>
-                <p class="card-veiculo__info">2020 · Gasolina · 63 000 km</p>
-                <p class="card-veiculo__preco">16 900 €</p>
-                <a class="btn btn-primario" href="veiculo.html?id=seat-leon-1-5-tsi">Ver detalhes</a>
-              </div>
-            </article>
-
-        </div>
+             Lista vazia: o js/inicio.js cria aqui um cartão por cada carro com "destaque: true"
+             em js/dados-veiculos.js (a função criarCartao() está em js/cartoes.js) -->
+        <ul class="grelha-veiculos" id="lista-destaques"></ul>
+        <!-- Mensagem para quem tem o JavaScript desligado (os cartões são criados por JavaScript) -->
+        <noscript><p class="aviso-sem-js">Ative o JavaScript para ver os veículos.</p></noscript>
       </div>
     </section>
   </main>

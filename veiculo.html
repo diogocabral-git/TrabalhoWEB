@@ -25,6 +25,8 @@
   <script src="js/main.js" defer></script>
   <!-- Dados de todos os carros do stand (lista VEICULOS). Tem de vir antes do js/veiculo.js, que a usa -->
   <script src="js/dados-veiculos.js" defer></script>
+  <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
+  <script src="js/favoritos.js" defer></script>
   <!-- JavaScript desta página: preenche os dados do carro escolhido e trata da galeria de fotos. O "defer" só o executa depois de o HTML estar todo carregado -->
   <script src="js/veiculo.js" defer></script>
   <!-- JavaScript do formulário: mensagens de erro em texto e mensagem de sucesso. O "defer" só o executa depois de o HTML estar todo carregado -->
@@ -129,8 +131,14 @@
         <!-- Nome do carro (marca e modelo) com a versão por baixo -->
         <h1 id="titulo-veiculo">Volkswagen Golf <span>1.6 TDI Confortline</span></h1>
 
+        <!-- Etiqueta "Reservado": escondida (hidden); o js/veiculo.js mostra-a se o carro estiver reservado -->
+        <p class="etiqueta-reservado etiqueta-reservado--detalhe" id="etiqueta-reservado" hidden>Reservado</p>
+
         <!-- Preço em destaque -->
         <p class="preco" id="preco-veiculo">13 900 €</p>
+
+        <!-- Aviso para carros reservados (também escondido por defeito) -->
+        <p class="aviso-reservado" id="aviso-reservado" hidden>Este carro já está reservado por outro cliente. Deixe o seu contacto e avisamos se ficar novamente disponível.</p>
 
         <!-- Destaques: cada caixa tem um rótulo pequeno e o valor (dentro do span com id) -->
         <ul class="destaques">
@@ -144,6 +152,10 @@
         <div class="resumo-acoes">
           <a href="#contactar" class="btn btn-primario">Contactar o stand</a>
           <a href="tel:+351239000000" class="btn btn-secundario">Ligar: 239 000 000</a>
+          <!-- Botão de favoritos: o js/veiculo.js muda o texto e o aria-pressed ao clicar -->
+          <button type="button" class="btn btn-secundario" id="botao-favorito" aria-pressed="false">♡ Guardar nos favoritos</button>
+          <!-- Link para comparar este carro com outro (o js/veiculo.js põe o id certo no endereço) -->
+          <a href="comparar.html?a=volkswagen-golf-1-6-tdi" class="btn btn-secundario" id="link-comparar">Comparar com outro carro</a>
         </div>
       </section>
 
@@ -189,6 +201,38 @@
           <li>Bluetooth</li>
           <li>Jantes de liga leve 16"</li>
         </ul>
+
+        <!-- Simulador de crédito: o js/veiculo.js calcula a prestação mensal
+             sempre que se muda a entrada ou o prazo -->
+        <h2>Simulador de crédito</h2>
+        <form class="simulador" id="simulador">
+          <!-- Valor que o cliente paga logo (entrada), em euros -->
+          <div class="campo">
+            <label for="entrada">Entrada (€)</label>
+            <input type="number" id="entrada" name="entrada" min="0" step="500" value="2000" inputmode="numeric">
+          </div>
+
+          <!-- Número de meses para pagar o resto -->
+          <div class="campo">
+            <label for="prazo">Prazo</label>
+            <select id="prazo" name="prazo">
+              <option value="24">24 meses</option>
+              <option value="36">36 meses</option>
+              <option value="48">48 meses</option>
+              <option value="60" selected>60 meses</option>
+              <option value="72">72 meses</option>
+              <option value="84">84 meses</option>
+            </select>
+          </div>
+
+          <!-- Resultado: o <output> é o elemento próprio para mostrar o resultado de um cálculo;
+               o aria-live faz os leitores de ecrã anunciarem o novo valor -->
+          <p class="simulador__resultado">
+            Prestação mensal: <output id="prestacao" for="entrada prazo" aria-live="polite">—</output>
+          </p>
+          <!-- Nota com os valores usados no cálculo -->
+          <p class="simulador__nota" id="simulador-nota">Valores indicativos, com taxa anual (TAN) de 7,5%.</p>
+        </form>
       </section>
 
       <!-- CONTACTAR O STAND

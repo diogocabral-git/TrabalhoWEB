@@ -114,27 +114,80 @@
   border-radius: var(--raio);
 }
 
-/* Lista de veículos: a grelha e o cartão vêm do style.css; aqui só se tiram as marcas da lista */
-.grelha-veiculos {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Link "Comparar dois veículos" por baixo do título da página */
+.link-comparar {
+  margin: 0 0 var(--esp-4);
 }
 
-/* Cada item da lista estica para os cartões da mesma linha terem a mesma altura */
-.grelha-veiculos > li {
+/* ==================== ORDENAÇÃO E PAGINAÇÃO ==================== */
+
+/* Barra por cima dos resultados: contagem e "Ordenar por" (empilhados no telemóvel) */
+.resultados__topo {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
 }
 
-/* Cartões escondidos pelos filtros (atributo hidden): sem esta regra o
-   display: flex de cima anulava o hidden e os cartões continuavam a aparecer */
-.grelha-veiculos > li[hidden] {
-  display: none;
+/* Dentro da barra, a contagem não precisa da margem de baixo */
+.resultados__topo .resultados__contagem {
+  margin: 0;
 }
 
-/* O cartão ocupa toda a largura do item da lista */
-.grelha-veiculos .card-veiculo {
-  width: 100%;
+/* Etiqueta e lista "Ordenar por" na mesma linha */
+.ordenacao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Etiqueta da ordenação sem margem extra (o gap já dá o espaço) */
+.ordenacao label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+/* Fila de botões das páginas, centrada por baixo dos cartões */
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-4);
+}
+
+/* Botão de página: quadrado com contorno, com pelo menos 44px para o dedo */
+.paginacao__botao {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--esp-3);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background-color: transparent;
+  color: var(--cor-primaria);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Botão ao passar o rato (só se estiver ativo) */
+.paginacao__botao:hover:not(:disabled) {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+/* Página atual: botão cheio na cor principal */
+.paginacao__botao[aria-current="page"] {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+}
+
+/* "Anterior"/"Seguinte" desativados na primeira/última página: ficam mais claros */
+.paginacao__botao:disabled:not([aria-current]) {
+  opacity: 0.4;
+  cursor: default;
 }
 
 /* ==================== TELEMÓVEL GRANDE (>= 576px) ====================

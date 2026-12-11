@@ -140,6 +140,28 @@
   color: var(--cor-primaria);
 }
 
+/* Etiqueta "Reservado" na página de detalhe: igual à dos cartões (style.css),
+   mas no meio do texto em vez de por cima da foto */
+.etiqueta-reservado--detalhe {
+  position: static;
+  display: inline-block;
+  margin: 0 0 var(--esp-2);
+}
+
+/* Quando tem o atributo hidden (carro disponível), a etiqueta não aparece mesmo com o display acima */
+.etiqueta-reservado--detalhe[hidden] {
+  display: none;
+}
+
+/* Aviso de carro reservado: caixa com barra vermelha à esquerda */
+.aviso-reservado {
+  margin: 0 0 var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  border-left: 4px solid var(--cor-erro);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-alt);
+}
+
 /* Destaques em grelha de 2 colunas no telemóvel */
 .destaques {
   display: grid;
@@ -255,6 +277,47 @@
   margin-top: var(--esp-5);
 }
 
+
+/* ---------- Simulador de crédito ---------- */
+
+/* Caixa do simulador: fundo cinzento claro, campos empilhados no telemóvel */
+.simulador {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-alt);
+}
+
+/* Linha do resultado a ocupar a largura toda da caixa */
+.simulador__resultado {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Valor da prestação grande e na cor principal */
+.simulador__resultado output {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  white-space: nowrap; /* "238 €/mês" fica sempre na mesma linha */
+}
+
+/* Nota com os valores do cálculo, mais pequena */
+.simulador__nota {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+/* A partir de 576px: entrada e prazo lado a lado */
+@media (min-width: 576px) {
+  .simulador {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
 /* ---------- Telemóvel grande (576px ou mais) ---------- */
 @media (min-width: 576px) {

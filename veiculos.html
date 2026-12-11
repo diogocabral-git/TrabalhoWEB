@@ -18,6 +18,11 @@
   <script src="js/main.js" defer></script>
   <!-- JavaScript partilhado: lista de modelos que depende da marca (usado aqui e na página Início). O "defer" mantém a ordem dos scripts -->
   <script src="js/modelos.js" defer></script>
+  <!-- Dados dos carros e função que cria os cartões (têm de vir antes do js/veiculos.js, que as usa) -->
+  <script src="js/dados-veiculos.js" defer></script>
+  <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
+  <script src="js/favoritos.js" defer></script>
+  <script src="js/cartoes.js" defer></script>
   <!-- JavaScript desta página: filtros da lista de veículos -->
   <script src="js/veiculos.js" defer></script>
 </head>
@@ -55,6 +60,8 @@
     <div class="container">
     <!-- Título da página -->
     <h1 class="titulo-seccao">Veículos disponíveis</h1>
+    <!-- Link para a página do comparador -->
+    <p class="link-comparar"><a href="comparar.html">Comparar dois veículos lado a lado &rarr;</a></p>
 
     <!-- Layout: filtros e resultados (lado a lado no desktop, empilhados no mobile) -->
     <div class="veiculos-layout">
@@ -143,6 +150,16 @@
             </select>
           </div>
 
+          <div class="filtros__campo">
+            <!-- Filtro "Mostrar": "Só disponíveis" esconde os reservados e "Só os meus favoritos" mostra só os do coração -->
+            <label for="filtro-estado">Mostrar</label>
+            <select id="filtro-estado" name="estado">
+              <option value="">Todos</option>
+              <option value="disponivel">Só disponíveis</option>
+              <option value="favoritos">Só os meus favoritos</option>
+            </select>
+          </div>
+
           <!-- Botões para aplicar e para limpar os filtros -->
           <div class="filtros__acoes">
             <button class="btn btn-primario" type="submit">Aplicar</button>
@@ -155,220 +172,32 @@
       <section class="resultados" aria-labelledby="resultados-titulo">
         <!-- Título só para leitores de ecrã -->
         <h2 class="sr-only" id="resultados-titulo">Resultados</h2>
-        <!-- Número de veículos visíveis (atualizado pelo JavaScript) -->
-        <p class="resultados__contagem" id="contagem" aria-live="polite">13 veículos encontrados</p>
+        <!-- Barra por cima dos resultados: contagem à esquerda e ordenação à direita -->
+        <div class="resultados__topo">
+          <!-- Número de veículos encontrados (atualizado pelo JavaScript) -->
+          <p class="resultados__contagem" id="contagem" aria-live="polite">13 veículos encontrados</p>
 
-        <!-- Grelha de cartões. Cada cartão guarda marca, modelo, combustível, ano e preço em atributos data-* para os filtros -->
-        <ul class="grelha-veiculos" id="lista-veiculos">
-        <!-- Cartão: Renault Clio 1.0 TCe -->
-        <li>
-          <article class="card-veiculo" data-marca="Renault" data-modelo="clio" data-combustivel="Gasolina" data-ano="2021" data-preco="15900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/renault-clio-1-0-tce.webp" alt="Renault Clio 1.0 TCe" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Renault Clio 1.0 TCe</h3>
-              <p class="card-veiculo__info">2021 · Gasolina · 38 500 km · Manual</p>
-              <p class="card-veiculo__preco">15 900 €</p>
-              <a href="veiculo.html?id=renault-clio-1-0-tce" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Peugeot 208 1.5 BlueHDi -->
-        <li>
-          <article class="card-veiculo" data-marca="Peugeot" data-modelo="208" data-combustivel="Gasóleo" data-ano="2020" data-preco="14750">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/peugeot-208-1-5-bluehdi.webp" alt="Peugeot 208 1.5 BlueHDi" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Peugeot 208 1.5 BlueHDi</h3>
-              <p class="card-veiculo__info">2020 · Gasóleo · 62 000 km · Manual</p>
-              <p class="card-veiculo__preco">14 750 €</p>
-              <a href="veiculo.html?id=peugeot-208-1-5-bluehdi" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: BMW Série 1 118d -->
-        <li>
-          <article class="card-veiculo" data-marca="BMW" data-modelo="serie-1" data-combustivel="Gasóleo" data-ano="2019" data-preco="21900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/bmw-serie-1-118d.webp" alt="BMW Série 1 118d" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>BMW Série 1 118d</h3>
-              <p class="card-veiculo__info">2019 · Gasóleo · 89 000 km · Automática</p>
-              <p class="card-veiculo__preco">21 900 €</p>
-              <a href="veiculo.html?id=bmw-serie-1-118d" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Toyota Yaris 1.5 Hybrid -->
-        <li>
-          <article class="card-veiculo" data-marca="Toyota" data-modelo="yaris" data-combustivel="Híbrido" data-ano="2022" data-preco="19500">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/toyota-yaris-1-5-hybrid.webp" alt="Toyota Yaris 1.5 Hybrid" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Toyota Yaris 1.5 Hybrid</h3>
-              <p class="card-veiculo__info">2022 · Híbrido · 21 000 km · Automática</p>
-              <p class="card-veiculo__preco">19 500 €</p>
-              <a href="veiculo.html?id=toyota-yaris-1-5-hybrid" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Volkswagen Golf 1.6 TDI -->
-        <li>
-          <article class="card-veiculo" data-marca="Volkswagen" data-modelo="golf" data-combustivel="Gasóleo" data-ano="2018" data-preco="13900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/volkswagen-golf-1-6-tdi.webp" alt="Volkswagen Golf 1.6 TDI" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Volkswagen Golf 1.6 TDI</h3>
-              <p class="card-veiculo__info">2018 · Gasóleo · 120 000 km · Manual</p>
-              <p class="card-veiculo__preco">13 900 €</p>
-              <a href="veiculo.html?id=volkswagen-golf-1-6-tdi" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Tesla Model 3 Standard -->
-        <li>
-          <article class="card-veiculo" data-marca="Tesla" data-modelo="model-3" data-combustivel="Elétrico" data-ano="2021" data-preco="31900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/tesla-model-3-standard.webp" alt="Tesla Model 3 Standard" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Tesla Model 3 Standard</h3>
-              <p class="card-veiculo__info">2021 · Elétrico · 45 000 km · Automática</p>
-              <p class="card-veiculo__preco">31 900 €</p>
-              <a href="veiculo.html?id=tesla-model-3-standard" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Mercedes-Benz Classe A 180 -->
-        <li>
-          <article class="card-veiculo" data-marca="Mercedes-Benz" data-modelo="classe-a" data-combustivel="Gasolina" data-ano="2020" data-preco="24500">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/mercedes-benz-classe-a-180.webp" alt="Mercedes-Benz Classe A 180" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Mercedes-Benz Classe A 180</h3>
-              <p class="card-veiculo__info">2020 · Gasolina · 54 000 km · Automática</p>
-              <p class="card-veiculo__preco">24 500 €</p>
-              <a href="veiculo.html?id=mercedes-benz-classe-a-180" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Renault Mégane 1.5 dCi -->
-        <li>
-          <article class="card-veiculo" data-marca="Renault" data-modelo="megane" data-combustivel="Gasóleo" data-ano="2017" data-preco="10900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/renault-megane-1-5-dci.webp" alt="Renault Mégane 1.5 dCi" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Renault Mégane 1.5 dCi</h3>
-              <p class="card-veiculo__info">2017 · Gasóleo · 135 000 km · Manual</p>
-              <p class="card-veiculo__preco">10 900 €</p>
-              <a href="veiculo.html?id=renault-megane-1-5-dci" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Toyota C-HR 1.8 Hybrid -->
-        <li>
-          <article class="card-veiculo" data-marca="Toyota" data-modelo="c-hr" data-combustivel="Híbrido" data-ano="2019" data-preco="20900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/toyota-c-hr-1-8-hybrid.webp" alt="Toyota C-HR 1.8 Hybrid" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Toyota C-HR 1.8 Hybrid</h3>
-              <p class="card-veiculo__info">2019 · Híbrido · 76 000 km · Automática</p>
-              <p class="card-veiculo__preco">20 900 €</p>
-              <a href="veiculo.html?id=toyota-c-hr-1-8-hybrid" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: BMW Série 1 116d -->
-        <li>
-          <article class="card-veiculo" data-marca="BMW" data-modelo="serie-1" data-combustivel="Gasóleo" data-ano="2018" data-preco="17900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/bmw-serie-1-116d.webp" alt="BMW Série 1 116d" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>BMW Série 1 116d</h3>
-              <p class="card-veiculo__info">2018 · Gasóleo · 115 000 km · Manual</p>
-              <p class="card-veiculo__preco">17 900 €</p>
-              <a href="veiculo.html?id=bmw-serie-1-116d" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Peugeot 208 e-208 -->
-        <li>
-          <article class="card-veiculo" data-marca="Peugeot" data-modelo="208" data-combustivel="Elétrico" data-ano="2022" data-preco="22900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/peugeot-208-e-208.webp" alt="Peugeot 208 e-208" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Peugeot 208 e-208</h3>
-              <p class="card-veiculo__info">2022 · Elétrico · 21 000 km · Automática</p>
-              <p class="card-veiculo__preco">22 900 €</p>
-              <a href="veiculo.html?id=peugeot-208-e-208" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Toyota Yaris Hybrid -->
-        <li>
-          <article class="card-veiculo" data-marca="Toyota" data-modelo="yaris" data-combustivel="Híbrido" data-ano="2020" data-preco="16400">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/toyota-yaris-hybrid.webp" alt="Toyota Yaris Hybrid" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Toyota Yaris Hybrid</h3>
-              <p class="card-veiculo__info">2020 · Híbrido · 55 000 km · Automática</p>
-              <p class="card-veiculo__preco">16 400 €</p>
-              <a href="veiculo.html?id=toyota-yaris-hybrid" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        <!-- Cartão: Seat Leon 1.5 TSI -->
-        <li>
-          <article class="card-veiculo" data-marca="Seat" data-modelo="leon" data-combustivel="Gasolina" data-ano="2020" data-preco="16900">
-            <!-- Fotografia do veículo: WebP 600×450 (4:3); width e height evitam que a página "salte"
-                 enquanto carrega, e loading="lazy" só a descarrega quando está perto do ecrã -->
-            <div class="card-veiculo__foto">
-              <img src="img/veiculos/seat-leon-1-5-tsi.webp" alt="Seat Leon 1.5 TSI" width="600" height="450" loading="lazy" decoding="async">
-            </div>
-            <div class="card-veiculo__corpo">
-              <h3>Seat Leon 1.5 TSI</h3>
-              <p class="card-veiculo__info">2020 · Gasolina · 63 000 km · Manual</p>
-              <p class="card-veiculo__preco">16 900 €</p>
-              <a href="veiculo.html?id=seat-leon-1-5-tsi" class="btn btn-primario">Ver detalhes</a>
-            </div>
-          </article>
-        </li>
-        </ul>
+          <!-- Ordenação da lista: o js/veiculos.js volta a mostrar os cartões pela ordem escolhida -->
+          <div class="ordenacao">
+            <label for="ordenar">Ordenar por</label>
+            <select id="ordenar">
+              <option value="">Mais recentes no stand</option>
+              <option value="preco-asc">Preço: mais baixo</option>
+              <option value="preco-desc">Preço: mais alto</option>
+              <option value="ano-desc">Ano: mais novo</option>
+              <option value="km-asc">Quilómetros: menos</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lista vazia: o js/veiculos.js cria aqui os cartões a partir da lista VEICULOS
+             (js/dados-veiculos.js), já filtrados, ordenados e só os da página atual -->
+        <ul class="grelha-veiculos" id="lista-veiculos"></ul>
+        <!-- Mensagem para quem tem o JavaScript desligado (os cartões são criados por JavaScript) -->
+        <noscript><p class="aviso-sem-js">Ative o JavaScript para ver os veículos.</p></noscript>
+
+        <!-- Paginação: o js/veiculos.js cria aqui os botões das páginas (6 carros por página) -->
+        <nav class="paginacao" id="paginacao" aria-label="Páginas de resultados"></nav>
 
         <!-- Mensagem mostrada quando nenhum veículo corresponde aos filtros -->
         <p class="resultados__vazio" id="sem-resultados" hidden>Nenhum veículo corresponde aos filtros escolhidos.</p>

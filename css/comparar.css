@@ -1,0 +1,80 @@
+/* ==========================================================
+   GaragemFácil · Página Comparar (comparar.html)
+   Estilos próprios desta página. Header, footer, cores,
+   .page-banner e formulários vêm do style.css.
+   ========================================================== */
+
+/* As duas listas de escolha: empilhadas no telemóvel */
+.comparar-escolha {
+  display: grid;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+/* Deixa fazer scroll lateral na tabela se não couber no ecrã */
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+/* Tabela a toda a largura, com as linhas coladas */
+.tabela-comparar {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+/* Células com espaço interior e uma linha por baixo */
+.tabela-comparar th,
+.tabela-comparar td {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Cabeçalho das colunas (nomes dos carros) na cor principal */
+.tabela-comparar thead th {
+  color: var(--cor-primaria);
+  font-size: 1.125rem;
+}
+
+/* Coluna dos rótulos (Preço, Ano...) mais estreita e suave */
+.tabela-comparar tbody th {
+  width: 25%;
+  font-weight: normal;
+  color: var(--cor-texto-suave);
+}
+
+/* Fotos dos carros com cantos arredondados */
+.tabela-comparar img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border-radius: var(--raio);
+}
+
+/* Melhor valor: fundo e texto verdes (cores de sucesso do style.css) */
+.melhor {
+  background-color: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso);
+  font-weight: bold;
+}
+
+/* Legenda por baixo da tabela */
+.comparar-legenda {
+  margin-top: var(--esp-3);
+  color: var(--cor-texto-suave);
+}
+
+/* Na legenda, a palavra "Verde" leva só um pouco de espaço à volta */
+.comparar-legenda .melhor {
+  padding: 0 var(--esp-1);
+  border-radius: var(--raio-campo);
+}
+
+/* A partir de 768px: as duas listas lado a lado */
+@media (min-width: 768px) {
+  .comparar-escolha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
