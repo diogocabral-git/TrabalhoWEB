@@ -1,9 +1,9 @@
 // ==========================================================
 // GaragemFácil · Cartões de veículo
 // Cria o HTML de um cartão a partir dos dados de um carro
-// (lista VEICULOS em js/dados-veiculos.js). É usado na página
+// (lista VEICULOS, lida da base de dados pelo js/bd.js). É usado na página
 // Início (destaques) e na página Veículos (listagem).
-// A função formatarNumero() vem de js/dados-veiculos.js.
+// A função formatarNumero() vem de js/bd.js.
 // ==========================================================
 
 /* Cria e devolve um <li> com o cartão completo do carro recebido */

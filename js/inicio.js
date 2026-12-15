@@ -5,14 +5,17 @@
       Ao carregar em "Pesquisar", o formulário abre veiculos.html?marca=...&modelo=...
       e a página Veículos mostra só os carros dessa marca e desse modelo.
    2) Veículos em destaque: cria os cartões dos carros com "destaque: true"
-      (dados em js/dados-veiculos.js, cartão criado por criarCartao() em js/cartoes.js).
+      (dados lidos da base de dados pelo js/bd.js, cartão criado por criarCartao() em js/cartoes.js).
    ========================================================================== */
 
 /* Liga a lista "Marca" à lista "Modelo" da pesquisa rápida */
 ligarMarcaModelo(document.querySelector("#marca"), document.querySelector("#modelo"));
 
-/* Escolhe da lista só os carros em destaque e põe um cartão de cada um na grelha */
+/* Espera que a base de dados abra (js/bd.js) e depois escolhe só os carros
+   em destaque e põe um cartão de cada um na grelha */
 const listaDestaques = document.querySelector("#lista-destaques");
-VEICULOS
-  .filter((veiculo) => veiculo.destaque)
-  .forEach((veiculo) => listaDestaques.append(criarCartao(veiculo)));
+bdPronta.then(() => {
+  VEICULOS
+    .filter((veiculo) => veiculo.destaque)
+    .forEach((veiculo) => listaDestaques.append(criarCartao(veiculo)));
+});

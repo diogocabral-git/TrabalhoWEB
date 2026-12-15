@@ -59,7 +59,7 @@
 
 /* Cartão de cada vantagem: fundo branco, cantos arredondados e sombra */
 .valor {
-  background: var(--cor-branco);
+  background: var(--cor-superficie);
   border-radius: var(--raio);
   padding: var(--esp-4);
   text-align: center;

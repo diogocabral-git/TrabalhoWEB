@@ -1,7 +1,7 @@
 /* ==========================================================
    Página Veículos (veiculos.html)
    - Abrir e fechar o painel de filtros no mobile
-   - Criar os cartões a partir da lista VEICULOS (js/dados-veiculos.js)
+   - Criar os cartões a partir da lista VEICULOS (lida da base de dados pelo js/bd.js)
    - Filtrar por marca, modelo, combustível, ano, preço e disponibilidade
    - Ordenar por preço, ano ou quilómetros
    - Dividir os resultados em páginas de 6 carros
@@ -213,5 +213,6 @@ if (marcaPesquisa || modeloPesquisa) {
   form.modelo.value = modeloPesquisa;
 }
 
-/* Mostra os resultados pela primeira vez (já com a pesquisa rápida, se existir) */
-mostrarResultados();
+/* Mostra os resultados pela primeira vez (já com a pesquisa rápida, se existir),
+   depois de a base de dados abrir */
+bdPronta.then(mostrarResultados);
