@@ -16,6 +16,8 @@
   <!-- Ícone do site: favicon no separador do browser e ícone no ecrã inicial do iPhone -->
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Modo escuro: SEM "defer", para aplicar o tema antes de a página aparecer -->
+  <script src="js/tema.js"></script>
   <!-- Estilos comuns a todo o site (header, footer, botões, cores) -->
   <link rel="stylesheet" href="css/style.css">
 
@@ -23,8 +25,10 @@
   <link rel="stylesheet" href="css/veiculo.css">
   <!-- JavaScript comum: menu hambúrguer e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
   <script src="js/main.js" defer></script>
-  <!-- Dados de todos os carros do stand (lista VEICULOS). Tem de vir antes do js/veiculo.js, que a usa -->
-  <script src="js/dados-veiculos.js" defer></script>
+  <!-- Biblioteca sql.js: deixa usar uma base de dados SQLite no browser -->
+  <script src="js/vendor/sql-wasm.js" defer></script>
+  <!-- Abre a base de dados bd/garagemfacil.db e cria a lista VEICULOS (tem de vir antes dos scripts que a usam) -->
+  <script src="js/bd.js" defer></script>
   <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
   <script src="js/favoritos.js" defer></script>
   <!-- JavaScript desta página: preenche os dados do carro escolhido e trata da galeria de fotos. O "defer" só o executa depois de o HTML estar todo carregado -->
@@ -45,6 +49,9 @@
     <div class="container">
       <!-- Logótipo em texto: leva de volta à página inicial -->
       <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
+
+      <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
+      <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
       <!-- Botão hambúrguer: as 3 <span> são as 3 riscas; o js/main.js abre e fecha o menu -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">

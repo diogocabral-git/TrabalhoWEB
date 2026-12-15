@@ -12,6 +12,8 @@
   <!-- Ícone do site: favicon no separador do browser e ícone no ecrã inicial do iPhone -->
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Modo escuro: SEM "defer", para aplicar o tema antes de a página aparecer -->
+  <script src="js/tema.js"></script>
   <!-- Estilos comuns a todas as páginas (cores, header, footer, botões, cartões) -->
   <link rel="stylesheet" href="css/style.css">
   <!-- Estilos só desta página (hero e pesquisa rápida) -->
@@ -20,10 +22,13 @@
   <script src="js/main.js" defer></script>
   <!-- JavaScript partilhado: lista de modelos que depende da marca (usado aqui e na página Veículos). O "defer" mantém a ordem dos scripts -->
   <script src="js/modelos.js" defer></script>
-  <!-- Dados dos carros e função que cria os cartões (têm de vir antes do js/inicio.js, que as usa) -->
-  <script src="js/dados-veiculos.js" defer></script>
+  <!-- Biblioteca sql.js: deixa usar uma base de dados SQLite no browser -->
+  <script src="js/vendor/sql-wasm.js" defer></script>
+  <!-- Abre a base de dados bd/garagemfacil.db e cria a lista VEICULOS (tem de vir antes dos scripts que a usam) -->
+  <script src="js/bd.js" defer></script>
   <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
   <script src="js/favoritos.js" defer></script>
+  <!-- Função que cria os cartões de veículo a partir dos dados -->
   <script src="js/cartoes.js" defer></script>
   <!-- JavaScript desta página: liga a lista de marcas à lista de modelos da pesquisa rápida -->
   <script src="js/inicio.js" defer></script>
@@ -39,6 +44,9 @@
     <div class="container">
       <!-- Logótipo em texto; leva de volta à página inicial -->
       <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
+
+      <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
+      <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
       <!-- Botão hambúrguer: só aparece no mobile e abre/fecha o menu (js/main.js).
            As 3 <span> são os 3 traços do ícone -->
@@ -125,7 +133,7 @@
         </div>
         <!-- Grelha de cartões: 1 coluna no mobile, 2 no tablet e 3 no desktop (css/style.css).
              Lista vazia: o js/inicio.js cria aqui um cartão por cada carro com "destaque: true"
-             em js/dados-veiculos.js (a função criarCartao() está em js/cartoes.js) -->
+             na base de dados (lida pelo js/bd.js; a função criarCartao() está em js/cartoes.js) -->
         <ul class="grelha-veiculos" id="lista-destaques"></ul>
         <!-- Mensagem para quem tem o JavaScript desligado (os cartões são criados por JavaScript) -->
         <noscript><p class="aviso-sem-js">Ative o JavaScript para ver os veículos.</p></noscript>

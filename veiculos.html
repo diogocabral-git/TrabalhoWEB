@@ -11,6 +11,8 @@
   <!-- Ícone do site: favicon no separador do browser e ícone no ecrã inicial do iPhone -->
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Modo escuro: SEM "defer", para aplicar o tema antes de a página aparecer -->
+  <script src="js/tema.js"></script>
   <!-- Estilos comuns a todo o site e, a seguir, os estilos só desta página -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/veiculos.css">
@@ -18,10 +20,13 @@
   <script src="js/main.js" defer></script>
   <!-- JavaScript partilhado: lista de modelos que depende da marca (usado aqui e na página Início). O "defer" mantém a ordem dos scripts -->
   <script src="js/modelos.js" defer></script>
-  <!-- Dados dos carros e função que cria os cartões (têm de vir antes do js/veiculos.js, que as usa) -->
-  <script src="js/dados-veiculos.js" defer></script>
+  <!-- Biblioteca sql.js: deixa usar uma base de dados SQLite no browser -->
+  <script src="js/vendor/sql-wasm.js" defer></script>
+  <!-- Abre a base de dados bd/garagemfacil.db e cria a lista VEICULOS (tem de vir antes dos scripts que a usam) -->
+  <script src="js/bd.js" defer></script>
   <!-- Favoritos guardados no browser (localStorage). Tem de vir antes dos scripts que usam eFavorito() -->
   <script src="js/favoritos.js" defer></script>
+  <!-- Função que cria os cartões de veículo a partir dos dados -->
   <script src="js/cartoes.js" defer></script>
   <!-- JavaScript desta página: filtros da lista de veículos -->
   <script src="js/veiculos.js" defer></script>
@@ -35,6 +40,9 @@
     <div class="container">
       <!-- Logótipo em texto, com link para a página inicial -->
       <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
+
+      <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
+      <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
       <!-- Botão hambúrguer: só aparece no mobile e abre o menu -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
@@ -175,7 +183,7 @@
         <!-- Barra por cima dos resultados: contagem à esquerda e ordenação à direita -->
         <div class="resultados__topo">
           <!-- Número de veículos encontrados (atualizado pelo JavaScript) -->
-          <p class="resultados__contagem" id="contagem" aria-live="polite">13 veículos encontrados</p>
+          <p class="resultados__contagem" id="contagem" aria-live="polite">A carregar veículos…</p>
 
           <!-- Ordenação da lista: o js/veiculos.js volta a mostrar os cartões pela ordem escolhida -->
           <div class="ordenacao">
@@ -191,7 +199,7 @@
         </div>
 
         <!-- Lista vazia: o js/veiculos.js cria aqui os cartões a partir da lista VEICULOS
-             (js/dados-veiculos.js), já filtrados, ordenados e só os da página atual -->
+             (lida da base de dados pelo js/bd.js), já filtrados, ordenados e só os da página atual -->
         <ul class="grelha-veiculos" id="lista-veiculos"></ul>
         <!-- Mensagem para quem tem o JavaScript desligado (os cartões são criados por JavaScript) -->
         <noscript><p class="aviso-sem-js">Ative o JavaScript para ver os veículos.</p></noscript>

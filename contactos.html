@@ -9,6 +9,8 @@
   <!-- Ícone do site: favicon no separador do browser e ícone no ecrã inicial do iPhone -->
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Modo escuro: SEM "defer", para aplicar o tema antes de a página aparecer -->
+  <script src="js/tema.js"></script>
   <!-- Estilos comuns a todo o site (header, footer, botões, cores) -->
   <link rel="stylesheet" href="css/style.css">
   <!-- Estilos próprios da página Contactos -->
@@ -26,6 +28,9 @@
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
+
+      <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
+      <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
       <!-- Botão hambúrguer: abre e fecha o menu no mobile (controlado por js/main.js) -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
