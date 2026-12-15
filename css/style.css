@@ -20,6 +20,8 @@
   /* Cores da marca (do logótipo) */
   --cor-primaria: #0a4d56;           /* azul petróleo */
   --cor-primaria-escura: #073840;
+  --cor-fundo-marca: #0a4d56;        /* fundos na cor da marca (rodapé, banners); não muda no modo escuro */
+  --cor-fundo-marca-escura: #073840;
   --cor-secundaria: #ff8210;         /* laranja */
   --cor-secundaria-escura: #e06f05;
 
@@ -30,6 +32,8 @@
   --cor-branco: #ffffff;
   --cor-fundo: #ffffff;
   --cor-fundo-alt: #f2f4f5;
+  --cor-superficie: #ffffff;         /* caixas e campos por cima do fundo */
+  --cor-texto-botao: #222222;        /* texto escuro do botão laranja (contraste) */
   --cor-borda: #dde2e4;
   --cor-borda-campo: #cbd5e1;
   --cor-linha-clara: rgb(255 255 255 / 0.2);   /* linhas finas sobre o fundo escuro do rodapé */
@@ -58,6 +62,31 @@
   --largura-max: 1200px;
   --altura-header: 64px;
   --transicao: 0.2s ease;
+}
+
+/* Modo escuro: o js/tema.js põe data-tema="escuro" no <html> e aqui
+   trocam-se só as variáveis; o resto do CSS usa-as e muda sozinho */
+[data-tema="escuro"] {
+  color-scheme: dark;                /* barras de scroll e campos do browser também escuros */
+  --cor-primaria: #6cc5cf;           /* azul petróleo mais claro, para ler sobre fundo escuro */
+  --cor-texto: #e6ecee;
+  --cor-texto-suave: #a7b4b7;
+  --cor-fundo: #121a1c;
+  --cor-fundo-alt: #1b2528;
+  --cor-superficie: #1f2a2d;
+  --cor-borda: #2c393c;
+  --cor-borda-campo: #46575b;
+  --cor-erro: #f87171;
+  --cor-sucesso: #86efac;
+  --cor-sucesso-fundo: #14361f;
+  --sombra: 0 2px 8px rgb(0 0 0 / 0.4);
+  --sombra-forte: 0 6px 18px rgb(0 0 0 / 0.5);
+  --sombra-foco: 0 0 0 3px rgb(108 197 207 / 0.35);
+}
+
+/* No modo escuro a etiqueta "Reservado" mantém o vermelho escuro, para o texto branco se ler bem */
+[data-tema="escuro"] .etiqueta-reservado {
+  background-color: #b91c1c;
 }
 
 
@@ -178,7 +207,7 @@ ul {
 
 /* Banner do topo das páginas Sobre nós e Contactos: fundo na cor primária e texto branco */
 .page-banner {
-  background: var(--cor-primaria);
+  background: var(--cor-fundo-marca);
   color: var(--cor-branco);
   padding-block: var(--esp-5);
   text-align: center;
@@ -223,7 +252,7 @@ ul {
 .site-footer {
   margin-top: var(--esp-5);
   padding: var(--esp-5) 0 var(--esp-3);
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-fundo-marca);
   color: var(--cor-texto-rodape);
 }
 
@@ -286,7 +315,7 @@ ul {
   left: -9999px;
   z-index: 200;
   padding: var(--esp-2) var(--esp-3);
-  background: var(--cor-primaria);
+  background: var(--cor-fundo-marca);
   color: var(--cor-branco);
   border-radius: var(--raio);
 }
@@ -343,7 +372,7 @@ ul {
   height: 3px;
   width: 100%;
   border-radius: 2px;
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-fundo-marca);
   transition: transform var(--transicao), opacity var(--transicao);
 }
 
@@ -360,6 +389,25 @@ ul {
 /* Linha de baixo roda para completar o "X" */
 .menu-toggle[aria-expanded="true"] span:nth-child(3) {
   transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Botão do modo escuro: redondo, encostado à direita (antes do hambúrguer no telemóvel) */
+.tema-toggle {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-primaria);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Botão do modo escuro ao passar o rato */
+.tema-toggle:hover {
+  background-color: var(--cor-fundo-alt);
 }
 
 /* Menu: escondido no mobile, aberto com a classe .aberto (posta pelo js/main.js) */
@@ -431,7 +479,7 @@ ul {
 
 /* Botão base ao passar o rato: fundo azul e texto branco */
 .btn:hover {
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-fundo-marca);
   color: var(--cor-branco);
 }
 
@@ -440,14 +488,14 @@ ul {
 .btn-primario {
   background-color: var(--cor-secundaria);
   border-color: var(--cor-secundaria);
-  color: var(--cor-texto);
+  color: var(--cor-texto-botao);
 }
 
 /* Botão principal ao passar o rato: laranja mais escuro */
 .btn-primario:hover {
   background-color: var(--cor-secundaria-escura);
   border-color: var(--cor-secundaria-escura);
-  color: var(--cor-texto);
+  color: var(--cor-texto-botao);
 }
 
 /* Botão secundário (ex.: "Ligar", "Contactar"): só contorno, sem fundo */
@@ -484,6 +532,16 @@ ul {
 /* O cartão ocupa toda a largura do item da lista */
 .grelha-veiculos .card-veiculo {
   width: 100%;
+}
+
+/* Aviso mostrado pelo js/bd.js quando a base de dados não abre */
+.aviso-bd {
+  max-width: none;
+  margin: var(--esp-3);
+  padding: var(--esp-3);
+  border-left: 4px solid var(--cor-erro);
+  border-radius: var(--raio);
+  background-color: var(--cor-fundo-alt);
 }
 
 /* Aviso mostrado só a quem tem o JavaScript desligado (dentro de <noscript>) */
@@ -655,7 +713,7 @@ textarea {
   border-radius: var(--raio-campo);
   font: inherit;
   color: var(--cor-texto);
-  background-color: var(--cor-branco);
+  background-color: var(--cor-superficie);
 }
 
 /* Campo selecionado: borda azul e brilho suave (o contorno do :focus-visible mantém-se) */
@@ -827,6 +885,17 @@ legend {
     display: block;
     width: auto;
     padding-bottom: 0;
+  }
+
+  /* No desktop o menu encosta à direita e o botão do modo escuro fica depois dele (order: 1) */
+  .site-nav {
+    margin-left: auto;
+  }
+
+  /* Botão do modo escuro a seguir ao menu, com um pequeno espaço */
+  .tema-toggle {
+    order: 1;
+    margin-left: var(--esp-2);
   }
 
   /* Links do menu lado a lado na horizontal */

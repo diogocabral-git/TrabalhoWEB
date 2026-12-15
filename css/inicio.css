@@ -12,7 +12,7 @@
 /* Fundo em degradê com as cores do logótipo, texto branco e centrado */
 .hero {
   background:
-    linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-escura) 100%);
+    linear-gradient(135deg, var(--cor-fundo-marca) 0%, var(--cor-fundo-marca-escura) 100%);
   color: var(--cor-branco);
   padding: var(--esp-5) 0;
   text-align: center;

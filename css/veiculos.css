@@ -174,13 +174,13 @@
 
 /* Botão ao passar o rato (só se estiver ativo) */
 .paginacao__botao:hover:not(:disabled) {
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-fundo-marca);
   color: var(--cor-branco);
 }
 
 /* Página atual: botão cheio na cor principal */
 .paginacao__botao[aria-current="page"] {
-  background-color: var(--cor-primaria);
+  background-color: var(--cor-fundo-marca);
   color: var(--cor-branco);
 }
 
