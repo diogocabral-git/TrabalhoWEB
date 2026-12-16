@@ -1,14 +1,14 @@
 /* ==========================================================================
    GaragemFácil — JavaScript comum a todas as páginas
-   - Menu hambúrguer (abrir/fechar no telemóvel)
+   - Menu no telemóvel (abrir e fechar)
    - Ano atual no rodapé
    O ficheiro é carregado no <head> com "defer", por isso só corre depois
    de o HTML estar todo carregado e já encontra os elementos da página.
    ========================================================================== */
 
-/* ---------- Menu hambúrguer ---------- */
+/* ---------- Menu no telemóvel ---------- */
 
-/* Procura o botão hambúrguer e o menu */
+/* Procura o botão do menu e o menu */
 const botaoMenu = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".site-nav");
 

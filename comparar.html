@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Estilos próprios da página Comparar -->
   <link rel="stylesheet" href="css/comparar.css">
-  <!-- JavaScript comum: menu hambúrguer e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
+  <!-- JavaScript comum: menu do telemóvel e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
   <script src="js/main.js" defer></script>
   <!-- Biblioteca sql.js: deixa usar uma base de dados SQLite no browser -->
   <script src="js/vendor/sql-wasm.js" defer></script>
@@ -28,7 +28,7 @@
   <!-- Link "Saltar para o conteúdo": é o primeiro elemento a receber o foco com a tecla Tab
        e permite saltar o menu e ir direto ao conteúdo principal (acessibilidade) -->
   <a href="#conteudo" class="saltar">Saltar para o conteúdo</a>
-  <!-- HEADER: logótipo em texto, botão hambúrguer (só no mobile) e menu principal -->
+  <!-- HEADER: logótipo em texto, botão do menu (só no mobile) e menu principal -->
   <header class="site-header">
     <div class="container">
       <a href="index.html" class="logo" aria-label="GaragemFácil - página inicial">Garagem<span>Fácil</span></a>
@@ -36,7 +36,7 @@
       <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
       <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
-      <!-- Botão hambúrguer: abre e fecha o menu no mobile (controlado por js/main.js) -->
+      <!-- Botão do menu: abre e fecha o menu no mobile (controlado por js/main.js) -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span>
         <span></span>
