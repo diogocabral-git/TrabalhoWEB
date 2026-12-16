@@ -118,7 +118,7 @@ bdPronta.then(() => {
     document.querySelectorAll(".miniatura").forEach((botao) => {
       const vista = botao.dataset.vista;
       /* Caminho da foto desta vista, guardado na tabela "fotos" da base de dados */
-      const caminho = veiculo.fotos.find((foto) => foto.vista === vista).ficheiro;
+      const caminho = fotoDoVeiculo(veiculo, vista);
       botao.dataset.foto = caminho;
       botao.dataset.alt = `${nome} ${DESCRICAO_VISTAS[vista]}`;
       botao.querySelector("img").src = caminho;
@@ -126,7 +126,7 @@ bdPronta.then(() => {
 
     /* Foto principal: começa sempre pela vista da frente */
     const principal = document.querySelector("#foto-principal");
-    principal.src = veiculo.fotos.find((foto) => foto.vista === "frente").ficheiro;
+    principal.src = fotoDoVeiculo(veiculo, "frente");
     principal.alt = `${nome} ${DESCRICAO_VISTAS.frente}`;
   }
 

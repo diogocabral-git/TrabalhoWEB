@@ -29,12 +29,12 @@ Website de um stand de automóveis usados, feito para a unidade curricular de Ap
 ├── bd/     garagemfacil.db (base de dados) e garagemfacil.sql (esquema e dados)
 ├── img/    favicon, img/veiculos/ (<id>.webp no cartão e <id>-frente/-lateral/
 │           -traseira/-interior.webp na galeria), img/equipa/, img/sobre/
-└── Esquemas/ esquemas (mockups e base de dados) em .drawio
+└── docs/   esquemas (mockups e base de dados) em .drawio
 ```
 
 ## Base de dados
 
-SQLite com 6 tabelas: `marcas`, `modelos`, `veiculos`, `equipamentos`, `fotos` e `mensagens` (esquema em `Esquemas/base_de_dados.drawio`).
+SQLite com 6 tabelas: `marcas`, `modelos`, `veiculos`, `equipamentos`, `fotos` e `mensagens` (esquema em `docs/base_de_dados.drawio`).
 O ficheiro `bd/garagemfacil.db` é aberto no browser pela biblioteca [sql.js](https://sql.js.org/) e lido com consultas SQL (`js/bd.js`).
 
 - **Ver o site no computador:** o browser só deixa abrir a base de dados com o site num servidor. No VS Code, usa a extensão **Live Server** (botão "Go Live"); com duplo clique no `.html` os carros não aparecem.

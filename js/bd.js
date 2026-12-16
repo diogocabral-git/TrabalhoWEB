@@ -18,6 +18,12 @@ function formatarNumero(numero) {
   return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
+/* Devolve o caminho de uma foto do carro, guardado na tabela "fotos"
+   (ex.: fotoDoVeiculo(carro, "cartao") → "img/veiculos/renault-clio-1-0-tce.webp") */
+function fotoDoVeiculo(veiculo, vista) {
+  return veiculo.fotos.find((foto) => foto.vista === vista).ficheiro;
+}
+
 /* Corre uma consulta SQL e devolve as linhas como objetos
    (ex.: { id: "renault-clio-1-0-tce", ano: 2021, ... }) */
 function consultar(bd, sql) {
