@@ -48,12 +48,13 @@ CREATE TABLE equipamentos (
   descricao   TEXT NOT NULL
 );
 
--- Fotografias da galeria de cada veículo. Relação 1:N com veiculos
+-- Fotografias de cada veículo: a do cartão (listagens e comparador) e as 4 da galeria. Relação 1:N com veiculos
 CREATE TABLE fotos (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   veiculo_id  TEXT NOT NULL REFERENCES veiculos(id) ON DELETE CASCADE,
-  vista       TEXT NOT NULL CHECK (vista IN ('frente','lateral','traseira','interior')),
+  vista       TEXT NOT NULL CHECK (vista IN ('cartao','frente','lateral','traseira','interior')),
   ficheiro    TEXT NOT NULL,               -- caminho relativo, ex.: img/veiculos/<id>-frente.webp
+  -- ("ordem" 0 é a foto do cartão; 1 a 4 são as vistas da galeria)
   ordem       INTEGER NOT NULL
 );
 
@@ -188,6 +189,21 @@ INSERT INTO equipamentos (veiculo_id, descricao) VALUES ('toyota-c-hr-1-8-hybrid
 INSERT INTO equipamentos (veiculo_id, descricao) VALUES ('toyota-c-hr-1-8-hybrid', 'Ar condicionado bizona');
 INSERT INTO equipamentos (veiculo_id, descricao) VALUES ('toyota-c-hr-1-8-hybrid', 'Sensores de estacionamento');
 INSERT INTO equipamentos (veiculo_id, descricao) VALUES ('toyota-c-hr-1-8-hybrid', 'Jantes de liga leve 18"');
+
+-- Fotografia do cartão de cada veículo (600×450, usada nas listagens e no comparador)
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('volkswagen-golf-1-6-tdi', 'cartao', 'img/veiculos/volkswagen-golf-1-6-tdi.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('renault-clio-1-0-tce', 'cartao', 'img/veiculos/renault-clio-1-0-tce.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('bmw-serie-1-116d', 'cartao', 'img/veiculos/bmw-serie-1-116d.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('peugeot-208-e-208', 'cartao', 'img/veiculos/peugeot-208-e-208.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('toyota-yaris-hybrid', 'cartao', 'img/veiculos/toyota-yaris-hybrid.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('seat-leon-1-5-tsi', 'cartao', 'img/veiculos/seat-leon-1-5-tsi.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('peugeot-208-1-5-bluehdi', 'cartao', 'img/veiculos/peugeot-208-1-5-bluehdi.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('bmw-serie-1-118d', 'cartao', 'img/veiculos/bmw-serie-1-118d.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('toyota-yaris-1-5-hybrid', 'cartao', 'img/veiculos/toyota-yaris-1-5-hybrid.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('tesla-model-3-standard', 'cartao', 'img/veiculos/tesla-model-3-standard.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('mercedes-benz-classe-a-180', 'cartao', 'img/veiculos/mercedes-benz-classe-a-180.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('renault-megane-1-5-dci', 'cartao', 'img/veiculos/renault-megane-1-5-dci.webp', 0);
+INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('toyota-c-hr-1-8-hybrid', 'cartao', 'img/veiculos/toyota-c-hr-1-8-hybrid.webp', 0);
 
 -- Fotografias da galeria (4 vistas por veículo)
 INSERT INTO fotos (veiculo_id, vista, ficheiro, ordem) VALUES ('volkswagen-golf-1-6-tdi', 'frente', 'img/veiculos/volkswagen-golf-1-6-tdi-frente.webp', 1);

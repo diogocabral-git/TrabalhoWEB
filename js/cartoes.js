@@ -23,13 +23,13 @@ function criarCartao(veiculo) {
 
   /* Conteúdo do cartão. A foto é WebP 600×450 (4:3): width e height evitam que a
      página "salte" enquanto carrega, e loading="lazy" só a descarrega quando está
-     perto do ecrã. A etiqueta "Reservado" só entra se o carro estiver reservado */
+     perto do ecrã. O caminho da foto vem da tabela "fotos" (vista "cartao"). A etiqueta "Reservado" só entra se o carro estiver reservado */
   cartao.innerHTML = `
     <div class="card-veiculo__foto">
       ${veiculo.reservado ? '<p class="etiqueta-reservado">Reservado</p>' : ""}
       <button type="button" class="btn-favorito" data-id="${veiculo.id}"
         aria-pressed="${eFavorito(veiculo.id)}" aria-label="Guardar ${nome} nos favoritos">♥</button>
-      <img src="img/veiculos/${veiculo.id}.webp" alt="${nome}" width="600" height="450" loading="lazy" decoding="async">
+      <img src="${fotoDoVeiculo(veiculo, "cartao")}" alt="${nome}" width="600" height="450" loading="lazy" decoding="async">
     </div>
     <div class="card-veiculo__corpo">
       <h3>${nome}</h3>

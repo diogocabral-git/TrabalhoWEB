@@ -66,8 +66,11 @@
     </section>
 
     <!-- Escolha dos carros e tabela de comparação -->
-    <section class="seccao">
+    <section class="seccao" aria-labelledby="titulo-comparador">
       <div class="container">
+        <!-- Título da secção: só para leitores de ecrã (classe sr-only), porque o h1 já diz o que a página faz -->
+        <h2 id="titulo-comparador" class="sr-only">Escolher os carros a comparar</h2>
+
         <!-- Duas listas para escolher os carros; as opções são criadas pelo js/comparar.js -->
         <form class="comparar-escolha" id="form-comparar">
           <div class="campo">

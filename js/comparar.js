@@ -69,12 +69,12 @@ bdPronta.then(() => {
     /* Apaga as linhas antigas */
     corpo.replaceChildren();
 
-    /* Primeira linha: a foto de cada carro */
+    /* Primeira linha: a foto de cada carro (caminho lido da tabela "fotos", vista "cartao") */
     const linhaFotos = document.createElement("tr");
     linhaFotos.innerHTML = `
       <th scope="row">Foto</th>
-      <td><img src="img/veiculos/${a.id}.webp" alt="${a.marca} ${a.modelo}" width="600" height="450"></td>
-      <td><img src="img/veiculos/${b.id}.webp" alt="${b.marca} ${b.modelo}" width="600" height="450"></td>`;
+      <td><img src="${fotoDoVeiculo(a, "cartao")}" alt="${a.marca} ${a.modelo}" width="600" height="450"></td>
+      <td><img src="${fotoDoVeiculo(b, "cartao")}" alt="${b.marca} ${b.modelo}" width="600" height="450"></td>`;
     corpo.append(linhaFotos);
 
     /* Uma linha por característica */
