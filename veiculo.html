@@ -23,7 +23,7 @@
 
   <!-- Estilos próprios desta página de detalhe -->
   <link rel="stylesheet" href="css/veiculo.css">
-  <!-- JavaScript comum: menu hambúrguer e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
+  <!-- JavaScript comum: menu do telemóvel e ano no rodapé. O "defer" só o executa depois de o HTML estar todo carregado -->
   <script src="js/main.js" defer></script>
   <!-- Biblioteca sql.js: deixa usar uma base de dados SQLite no browser -->
   <script src="js/vendor/sql-wasm.js" defer></script>
@@ -43,7 +43,7 @@
 
   <!-- ===== HEADER =====
        Cabeçalho comum a todas as páginas.
-       Tem o logótipo em texto, o botão do menu hambúrguer (só aparece
+       Tem o logótipo em texto, o botão do menu do telemóvel (só aparece
        no telemóvel) e o menu principal com "Veículos" marcado como página atual (aria-current). -->
   <header class="site-header">
     <div class="container">
@@ -53,7 +53,7 @@
       <!-- Botão do modo escuro: o js/tema.js troca o tema e guarda a escolha -->
       <button class="tema-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">☾</button>
 
-      <!-- Botão hambúrguer: as 3 <span> são as 3 riscas; o js/main.js abre e fecha o menu -->
+      <!-- Botão do menu: as 3 <span> são as 3 riscas; o js/main.js abre e fecha o menu -->
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span>
         <span></span>

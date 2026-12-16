@@ -351,7 +351,7 @@ ul {
 
 /* ---------- Menu ---------- */
 
-/* Botão hambúrguer (44×44px, a área mínima para tocar com o dedo) */
+/* Botão do menu (44×44px, a área mínima para tocar com o dedo) */
 .menu-toggle {
   display: flex;
   flex-direction: column;
@@ -366,7 +366,7 @@ ul {
   cursor: pointer;
 }
 
-/* As três linhas do botão hambúrguer */
+/* As três linhas do botão do menu */
 .menu-toggle span {
   display: block;
   height: 3px;
@@ -391,7 +391,7 @@ ul {
   transform: translateY(-8px) rotate(-45deg);
 }
 
-/* Botão do modo escuro: redondo, encostado à direita (antes do hambúrguer no telemóvel) */
+/* Botão do modo escuro: redondo, encostado à direita (antes do botão do menu no telemóvel) */
 .tema-toggle {
   margin-left: auto;
   width: 44px;
@@ -874,7 +874,7 @@ legend {
     font-size: 1.75rem;
   }
 
-  /* Hambúrguer escondido: o menu passa a estar sempre visível */
+  /* Botão do menu escondido: o menu passa a estar sempre visível */
   .menu-toggle {
     display: none;
   }
